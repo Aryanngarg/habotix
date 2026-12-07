@@ -52,7 +52,9 @@ export function LumenProvider({ children }: { children: React.ReactNode }) {
     null
   );
   const [notes, setNotes] = useState<LumenNote[]>(INITIAL_NOTES);
-  const [activeNoteId, setActiveNoteId] = useState<string>(INITIAL_NOTES[2].id); // Dilemma The Intersection
+  const [activeNoteId, setActiveNoteId] = useState<string>(
+    INITIAL_NOTES[0]?.id ?? ""
+  );
   const [tasks, setTasks] = useState<LumenTask[]>(INITIAL_TASKS);
 
   const [isVoiceOpen, setIsVoiceOpen] = useState(false);

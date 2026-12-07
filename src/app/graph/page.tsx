@@ -24,7 +24,9 @@ export default function GraphPage() {
   const [tagFilter, setTagFilter] = useState<string>("All");
   const [hideOrphans, setHideOrphans] = useState(false);
   const [maxWeek, setMaxWeek] = useState(12);
-  const [hoveredNodeId, setHoveredNodeId] = useState<string>(GRAPH_NODES[0].id);
+  const [hoveredNodeId, setHoveredNodeId] = useState<string>(
+    GRAPH_NODES[0]?.id ?? ""
+  );
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -53,7 +55,23 @@ export default function GraphPage() {
     [nodes]
   );
 
-  const hoveredNode = nodeMap.get(hoveredNodeId) ?? nodes[0];
+  const hoveredNode = nodeMap.get(hoveredNodeId) ?? nodes[0] ?? null;
+
+  if (!hoveredNode) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="rounded-panel ember-glass p-8 max-w-md text-center flex flex-col items-center gap-3">
+          <h1 className="font-serif text-display-32 text-text-hi">
+            Knowledge <span className="italic text-accent">Graph</span>
+          </h1>
+          <p className="font-sans text-ui-13 text-text-md">
+            Your graph is empty. Add notes and links via Home AI to grow your
+            connected Second Brain.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!draggingId || !svgRef.current) return;

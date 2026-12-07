@@ -63,14 +63,39 @@ export default function NotesPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const activeNote = useMemo(
-    () => notes.find((n) => n.id === activeNoteId) ?? notes[0],
+    () => notes.find((n) => n.id === activeNoteId) ?? notes[0] ?? null,
     [notes, activeNoteId]
   );
 
   const relatedNote = useMemo(
-    () => notes.find((n) => n.id !== activeNote.id) ?? notes[0],
-    [notes, activeNote.id]
+    () =>
+      activeNote
+        ? notes.find((n) => n.id !== activeNote.id) ?? null
+        : null,
+    [notes, activeNote]
   );
+
+  if (!activeNote) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="rounded-panel ember-glass p-8 max-w-md text-center flex flex-col items-center gap-3">
+          <h1 className="font-serif text-display-32 text-text-hi">
+            No notes <span className="italic text-accent">yet</span>
+          </h1>
+          <p className="font-sans text-ui-13 text-text-md">
+            Start on Home to dictate or type a command, or create a new note here.
+          </p>
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            className="mt-2 px-5 py-2.5 rounded-pill bg-accent text-accent-ink font-sans text-ui-13 font-semibold shadow-amber"
+          >
+            Go to Home AI
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const renderInlineWikiLinks = (text: string) => {
     const parts = text.split(/(\[\[[^\]]+\]\])/g);
@@ -481,27 +506,29 @@ export default function NotesPage() {
             </div>
           </div>
 
-          <div className="rounded-panel ember-glass p-5 flex flex-col gap-3">
-            <span className="font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
-              Related note
-            </span>
-            <MatchBadge
-              score={relatedNote.matchScore ?? 96}
-              sharedText={`shares: ${(relatedNote.sharedTags ?? ["#design", "#research"]).join(", ")}`}
-            />
-            <button
-              type="button"
-              onClick={() => setActiveNoteId(relatedNote.id)}
-              className="text-left pt-1 group"
-            >
-              <div className="font-serif text-display-24 text-text-hi group-hover:text-accent transition-colors">
-                {relatedNote.title}
-              </div>
-              <p className="font-sans text-ui-12 text-text-md line-clamp-2">
-                {relatedNote.preview}
-              </p>
-            </button>
-          </div>
+          {relatedNote ? (
+            <div className="rounded-panel ember-glass p-5 flex flex-col gap-3">
+              <span className="font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
+                Related note
+              </span>
+              <MatchBadge
+                score={relatedNote.matchScore ?? 96}
+                sharedText={`shares: ${(relatedNote.sharedTags ?? ["#design", "#research"]).join(", ")}`}
+              />
+              <button
+                type="button"
+                onClick={() => setActiveNoteId(relatedNote.id)}
+                className="text-left pt-1 group"
+              >
+                <div className="font-serif text-display-24 text-text-hi group-hover:text-accent transition-colors">
+                  {relatedNote.title}
+                </div>
+                <p className="font-sans text-ui-12 text-text-md line-clamp-2">
+                  {relatedNote.preview}
+                </p>
+              </button>
+            </div>
+          ) : null}
         </aside>
       </div>
     </div>

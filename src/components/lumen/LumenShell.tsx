@@ -10,22 +10,26 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
-  Folder,
+  HeartPulse,
   Home,
+  LayoutDashboard,
   Mic,
   Network,
   Palette,
   Plus,
+  Repeat,
   TrendingUp,
+  Trophy,
   Users,
+  Zap,
 } from "lucide-react";
 import { useLumen } from "@/components/lumen/LumenContext";
-import { TagChip } from "@/components/lumen/LumenPrimitives";
 import { VoiceCaptureModal } from "@/components/lumen/VoiceCaptureModal";
 import { CommandPaletteModal } from "@/components/lumen/CommandPaletteModal";
 
 const SIDEBAR_NAV = [
-  { href: "/", label: "Home", icon: Home },
+  { href: "/", label: "Home (AI)", icon: Home },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/notes", label: "Notes", icon: FileText },
   { href: "/tasks", label: "Tasks", icon: CheckSquare },
   { href: "/calendar", label: "Calendar", icon: Calendar },
@@ -33,13 +37,13 @@ const SIDEBAR_NAV = [
   { href: "/insights", label: "Insights", icon: TrendingUp },
 ];
 
-const FOLDERS = [
-  { name: "Research", count: 14 },
-  { name: "Journal", count: 11 },
-  { name: "Projects", count: 9 },
+const DATABASE_NAV = [
+  { href: "/people", label: "People & CRM", icon: Users },
+  { href: "/events", label: "Events & Meetings", icon: Trophy },
+  { href: "/health", label: "Health & Nutrition", icon: HeartPulse },
+  { href: "/habits", label: "Daily Habits", icon: Repeat },
+  { href: "/learnings", label: "Skills & Learnings", icon: Zap },
 ];
-
-const SIDEBAR_TAGS = ["#Design", "#Think", "#Research", "#Draft"];
 
 export function LumenShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -57,13 +61,14 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
 
   const wallpaperUrl = customWallpaper || "/images/ember-fire.svg";
+  const isHome = pathname === "/";
 
   const handleQuickNew = () => {
     const created = addNote({
-      title: `Untitled Capture ${notes.length + 1}`,
-      folder: "Research",
-      tags: ["#Think", "#Draft"],
-      preview: "New Ember Glass note ready for blocks and [[wiki-links]].",
+      title: `Untitled Note ${notes.length + 1}`,
+      folder: "Inbox",
+      tags: ["#Think"],
+      preview: "New note ready for blocks and [[wiki-links]].",
     });
     setActiveNoteId(created.id);
     router.push("/notes");
@@ -71,12 +76,11 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative min-h-screen w-full bg-canvas text-text-hi overflow-x-hidden">
-      {/* EMBER & OBSIDIAN GLASS WALLPAPER STACK (Applied on every screen) */}
+      {/* PURE RED FIRE WALLPAPER (Crisp, unblurred, no orange) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-canvas"
       >
-        {/* Fallback ambient fire glow */}
         <div className="ember-fire-fallback absolute inset-0" />
 
         {/* Right Full-Bleed Red Fire Image (~65% width) fading left */}
@@ -104,7 +108,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
           }}
         />
 
-        {/* Center Dark Radial Vignette for Distraction-Free Reading */}
+        {/* Center Dark Radial Vignette */}
         <div
           className="absolute inset-0"
           style={{
@@ -119,7 +123,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Layout Shell */}
       <div className="relative z-10 max-w-[1600px] mx-auto min-h-screen flex gap-5 px-3 sm:px-5 pt-4 pb-28">
-        {/* Collapsible Glass Sidebar (236px -> 64px icon rail) */}
+        {/* Collapsible Glass Sidebar */}
         <aside
           aria-label="Primary sidebar"
           className={`hidden md:flex flex-col shrink-0 transition-all duration-slow ease-lumen ${
@@ -127,7 +131,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
           }`}
         >
           <div className="sticky top-4 h-[calc(100vh-2rem)] rounded-panel ember-glass p-3 flex flex-col justify-between overflow-hidden">
-            <div className="flex flex-col gap-5 overflow-y-auto no-scrollbar">
+            <div className="flex flex-col gap-4 overflow-y-auto no-scrollbar">
               {/* Brand + Collapse Chevron */}
               <div
                 className={`flex items-center gap-2 px-1 pt-1 ${
@@ -163,7 +167,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
 
-              {/* Navigation Links */}
+              {/* Workspace Navigation */}
               <nav aria-label="Workspace sections" className="flex flex-col gap-1">
                 {SIDEBAR_NAV.map((item) => {
                   const Icon = item.icon;
@@ -178,14 +182,14 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       title={item.label}
                       aria-current={active ? "page" : undefined}
-                      className={`h-10 px-3 rounded-pill flex items-center gap-3 border transition-all duration-fast ${
+                      className={`h-9 px-3 rounded-pill flex items-center gap-3 border transition-all duration-fast ${
                         active
                           ? "bg-glass-hover border-rim-active text-text-hi font-medium"
                           : "border-transparent text-text-md hover:text-text-hi hover:bg-glass-hover/50"
                       }`}
                     >
                       <Icon
-                        className={`w-[18px] h-[18px] shrink-0 ${
+                        className={`w-[17px] h-[17px] shrink-0 ${
                           active ? "text-accent" : "text-text-md"
                         }`}
                         strokeWidth={1.6}
@@ -201,80 +205,53 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                 })}
               </nav>
 
-              {/* Folders Group */}
-              {!collapsed ? (
-                <div className="flex flex-col gap-1.5 px-1">
-                  <span className="px-2 font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
-                    Folders
+              {/* Organized Notion Databases */}
+              <div className="flex flex-col gap-1 pt-2 border-t border-rim">
+                {!collapsed ? (
+                  <span className="px-3 pb-1 font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
+                    Databases
                   </span>
-                  {FOLDERS.map((folder) => (
+                ) : null}
+                {DATABASE_NAV.map((item) => {
+                  const Icon = item.icon;
+                  const active =
+                    pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
+                  return (
                     <Link
-                      key={folder.name}
-                      href="/notes"
-                      className="h-8 px-2.5 rounded-inner flex items-center justify-between text-text-md hover:text-text-hi hover:bg-glass-hover/50 transition-colors"
+                      key={item.href}
+                      href={item.href}
+                      title={item.label}
+                      aria-current={active ? "page" : undefined}
+                      className={`h-9 px-3 rounded-pill flex items-center gap-3 border transition-colors ${
+                        active
+                          ? "bg-glass-hover border-rim-active text-text-hi font-medium"
+                          : "border-transparent text-text-md hover:text-text-hi hover:bg-glass-hover/50"
+                      }`}
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <Folder
-                          className="w-3.5 h-3.5 text-text-md shrink-0"
-                          strokeWidth={1.6}
-                          aria-hidden="true"
-                        />
-                        <span className="font-sans text-ui-13 truncate">
-                          {folder.name}
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          active ? "text-accent" : ""
+                        }`}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                      {!collapsed ? (
+                        <span className="font-sans text-ui-12 truncate">
+                          {item.label}
                         </span>
-                      </span>
-                      <span className="font-sans text-ui-11 text-text-md tabular-nums">
-                        {folder.count}
-                      </span>
+                      ) : null}
                     </Link>
-                  ))}
-                </div>
-              ) : null}
+                  );
+                })}
+              </div>
 
-              {/* Tags Group */}
-              {!collapsed ? (
-                <div className="flex flex-col gap-2 px-1">
-                  <span className="px-2 font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
-                    Tags
-                  </span>
-                  <div className="flex flex-wrap gap-1.5 px-2">
-                    {SIDEBAR_TAGS.map((tag) => (
-                      <Link key={tag} href="/graph">
-                        <TagChip tag={tag} />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-
-              {/* Life OS & Style Guide */}
-              <div className="flex flex-col gap-1 px-1">
-                <Link
-                  href="/people"
-                  title="People & CRM"
-                  aria-current={pathname === "/people" ? "page" : undefined}
-                  className={`h-9 px-2.5 rounded-pill flex items-center gap-3 border transition-colors ${
-                    pathname === "/people"
-                      ? "bg-glass-hover border-rim-active text-text-hi font-medium"
-                      : "border-transparent text-text-md hover:text-text-hi hover:bg-glass-hover/50"
-                  }`}
-                >
-                  <Users
-                    className={`w-4 h-4 shrink-0 ${
-                      pathname === "/people" ? "text-accent" : ""
-                    }`}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                  />
-                  {!collapsed ? (
-                    <span className="font-sans text-ui-12 truncate">People &amp; CRM</span>
-                  ) : null}
-                </Link>
+              <div className="flex flex-col gap-1 pt-2 border-t border-rim">
                 <Link
                   href="/style-guide"
-                  title="Assets & Style Guide"
+                  title="Style Guide"
                   aria-current={pathname === "/style-guide" ? "page" : undefined}
-                  className={`h-9 px-2.5 rounded-pill flex items-center gap-3 border transition-colors ${
+                  className={`h-9 px-3 rounded-pill flex items-center gap-3 border transition-colors ${
                     pathname === "/style-guide"
                       ? "bg-glass-hover border-rim-active text-text-hi font-medium"
                       : "border-transparent text-text-md hover:text-text-hi hover:bg-glass-hover/50"
@@ -294,9 +271,9 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Bottom Profile Card with Amber-to-Rose Avatar Gradient */}
+            {/* Bottom Profile Card */}
             <Link
-              href="/insights"
+              href="/dashboard"
               className="mt-2 p-2 rounded-inner bg-glass-hover/40 border border-rim hover:border-rim-active flex items-center gap-2.5 transition-colors"
             >
               <span
@@ -305,15 +282,15 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                   background: "linear-gradient(135deg, #F59E0B 0%, #E11D48 100%)",
                 }}
               >
-                NR
+                ME
               </span>
               {!collapsed ? (
                 <div className="min-w-0">
                   <div className="font-sans text-ui-13 font-medium text-text-hi truncate">
-                    Noa Rivera
+                    Second Brain
                   </div>
                   <div className="font-sans text-ui-11 text-text-md truncate">
-                    34 notes · 61 links
+                    Local SQLite
                   </div>
                 </div>
               ) : null}
@@ -325,39 +302,41 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 min-w-0">{children}</main>
       </div>
 
-      {/* Floating Bottom Dock (Capture-First: + New | Big Amber Mic | AI Sparkle) */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30">
-        <div className="inline-flex items-center gap-2 px-2.5 py-2 rounded-pill ember-glass">
-          <button
-            type="button"
-            onClick={handleQuickNew}
-            aria-label="New note"
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill bg-glass-hover border border-rim text-text-hi font-sans text-ui-13 font-medium hover:border-rim-active transition-colors"
-          >
-            <Plus className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-            <span className="hidden sm:inline">New</span>
-          </button>
+      {/* Floating Bottom Dock (hidden on clean AI Home, visible on all other screens) */}
+      {!isHome ? (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30">
+          <div className="inline-flex items-center gap-2 px-2.5 py-2 rounded-pill ember-glass">
+            <button
+              type="button"
+              onClick={handleQuickNew}
+              aria-label="New note"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill bg-glass-hover border border-rim text-text-hi font-sans text-ui-13 font-medium hover:border-rim-active transition-colors"
+            >
+              <Plus className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+              <span className="hidden sm:inline">New</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => openVoiceCapture("record")}
-            aria-label="Voice capture"
-            className="w-12 h-12 rounded-full bg-accent text-accent-ink flex items-center justify-center shadow-amber hover:scale-105 transition-transform duration-fast ease-lumen"
-          >
-            <Mic className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              onClick={() => openVoiceCapture("record")}
+              aria-label="Voice capture"
+              className="w-12 h-12 rounded-full bg-accent text-accent-ink flex items-center justify-center shadow-amber hover:scale-105 transition-transform duration-fast ease-lumen"
+            >
+              <Mic className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => openPalette("ai")}
-            aria-label="Ask AI"
-            className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill bg-glass-hover border border-rim text-text-hi font-sans text-ui-13 font-medium hover:border-rim-active transition-colors"
-          >
-            <Bot className="w-4 h-4 text-accent" strokeWidth={1.6} aria-hidden="true" />
-            <span className="hidden sm:inline">AI</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => openPalette("ai")}
+              aria-label="Ask AI"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill bg-glass-hover border border-rim text-text-hi font-sans text-ui-13 font-medium hover:border-rim-active transition-colors"
+            >
+              <Bot className="w-4 h-4 text-accent" strokeWidth={1.6} aria-hidden="true" />
+              <span className="hidden sm:inline">AI</span>
+            </button>
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {/* Bottom-Center Glass Toast Pill */}
       {toastMessage ? (

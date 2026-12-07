@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Archive, Calendar, Trophy } from "lucide-react";
-import { PageHeader } from "@/components/layout/PageHeader";
 import type { EventsFilteredPayload, EventWithPersonRow } from "@/lib/dashboard";
 
 type EventsTab = "upcoming" | "archive";
@@ -20,21 +19,21 @@ function EventCard({ event }: { event: EventWithPersonRow }) {
   const isUpcoming = event.status === "Upcoming";
 
   return (
-    <article className="h-full p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between gap-gutter-md">
-      <div className="flex flex-col gap-gutter-sm">
-        <div className="flex items-center justify-between gap-gutter-xs">
-          <span className="px-gutter-xs py-0.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+    <article className="h-full p-5 rounded-panel ember-glass-interactive flex flex-col justify-between gap-4">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="px-2.5 py-0.5 rounded-pill border border-rim font-sans text-ui-12 text-text-md tabular-nums">
             {event.event_date.slice(0, 10)}
           </span>
-          <div className="flex items-center gap-gutter-xs">
-            <span className="inline-flex items-center px-gutter-xs py-0.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <div className="flex items-center gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-pill border border-rim font-sans text-ui-11 text-text-md">
               {event.type}
             </span>
             <span
-              className={`inline-flex items-center px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm ${
+              className={`px-2.5 py-0.5 rounded-pill font-sans text-ui-11 font-medium ${
                 isUpcoming
-                  ? "text-light-secondary dark:text-dark-secondary"
-                  : "text-success"
+                  ? "bg-accent-soft text-accent border border-accent-30"
+                  : "bg-accent text-accent-ink"
               }`}
             >
               {event.status}
@@ -42,39 +41,37 @@ function EventCard({ event }: { event: EventWithPersonRow }) {
           </div>
         </div>
 
-        <h3 className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+        <h3 className="font-serif text-display-24 text-text-hi">
           {event.title}
         </h3>
 
         {event.project_topic ? (
-          <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <p className="font-sans text-ui-13 text-text-md">
             Topic: {event.project_topic}
           </p>
         ) : null}
 
         {event.notes ? (
-          <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            {event.notes}
-          </p>
+          <p className="font-sans text-ui-12 text-text-md">{event.notes}</p>
         ) : null}
       </div>
 
-      <div className="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div className="pt-3 border-t border-rim flex items-center justify-between gap-2">
         {event.person_name ? (
-          <div className="flex items-center gap-gutter-xs min-w-0">
-            <span className="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 font-label text-label-sm">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-7 h-7 rounded-full bg-glass-hover border border-rim text-text-hi flex items-center justify-center shrink-0 font-sans text-[11px] font-medium">
               {getInitials(event.person_name)}
             </span>
-            <span className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">
+            <span className="font-sans text-ui-13 text-text-hi truncate">
               {event.person_name}
             </span>
           </div>
         ) : (
-          <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span className="font-sans text-ui-12 text-text-md">
             No linked contact
           </span>
         )}
-        <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+        <span className="font-sans text-ui-12 text-text-md truncate">
           {event.person_company ?? event.type}
         </span>
       </div>
@@ -88,80 +85,75 @@ export function EventsClient({ data }: { data: EventsFilteredPayload }) {
     activeTab === "upcoming" ? data.upcoming : data.pastArchive;
 
   return (
-    <div className="flex flex-col gap-gutter-xl">
-      <PageHeader
-        icon="events"
-        title="Hackathons & Meetings"
-        description="Upcoming sprints, technical syncs, and archived conversations linked to collaborators in your CRM."
-      />
-
-      {/* Tabbed Filter Bar */}
-      <section aria-label="Events filter tabs" className="flex flex-col gap-gutter-md">
-        <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
-          <div role="tablist" aria-label="Event timeframe" className="flex items-center gap-gutter-xs">
-            <button
-              role="tab"
-              type="button"
-              aria-selected={activeTab === "upcoming"}
-              onClick={() => setActiveTab("upcoming")}
-              className={`inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border-b-2 transition-colors duration-state-change ease-state-change ${
-                activeTab === "upcoming"
-                  ? "border-light-primary dark:border-dark-primary text-light-on-surface dark:text-dark-on-surface"
-                  : "border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low rounded-t"
-              }`}
-            >
-              <Calendar className="w-4 h-4" aria-hidden="true" />
-              <span className="font-label text-label-lg">Upcoming</span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                {data.upcoming.length}
-              </span>
-            </button>
-
-            <button
-              role="tab"
-              type="button"
-              aria-selected={activeTab === "archive"}
-              onClick={() => setActiveTab("archive")}
-              className={`inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border-b-2 transition-colors duration-state-change ease-state-change ${
-                activeTab === "archive"
-                  ? "border-light-primary dark:border-dark-primary text-light-on-surface dark:text-dark-on-surface"
-                  : "border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low rounded-t"
-              }`}
-            >
-              <Archive className="w-4 h-4" aria-hidden="true" />
-              <span className="font-label text-label-lg">Past Archive</span>
-              <span className="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                {data.pastArchive.length}
-              </span>
-            </button>
-          </div>
-
-          <span className="pb-gutter-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-            Reference date: {data.todayIso}
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
+            SQLite · events_meetings
           </span>
+          <h1 className="font-serif text-display-32 sm:text-display-44 text-text-hi">
+            Hackathons &amp; <span className="italic text-accent">Meetings</span>
+          </h1>
         </div>
 
-        {visibleEvents.length === 0 ? (
-          <div className="p-gutter-xl rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col items-center justify-center gap-gutter-xs text-center">
-            <Trophy
-              className="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
-              aria-hidden="true"
-            />
-            <p className="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
-              No {activeTab === "upcoming" ? "upcoming events" : "archived events"} yet
-            </p>
-            <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Use Quick Capture in the top bar to schedule a hackathon or meeting.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-            {visibleEvents.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
-          </div>
-        )}
-      </section>
+        <div
+          role="tablist"
+          aria-label="Event timeframe"
+          className="inline-flex items-center p-1 rounded-pill ember-glass gap-1"
+        >
+          <button
+            role="tab"
+            type="button"
+            aria-selected={activeTab === "upcoming"}
+            onClick={() => setActiveTab("upcoming")}
+            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-pill font-sans text-ui-13 font-medium border transition-colors ${
+              activeTab === "upcoming"
+                ? "bg-glass-hover border-rim-active text-text-hi"
+                : "border-transparent text-text-md hover:text-text-hi"
+            }`}
+          >
+            <Calendar className="w-4 h-4 text-accent" strokeWidth={1.6} />
+            <span>Upcoming</span>
+            <span className="text-ui-12 tabular-nums">({data.upcoming.length})</span>
+          </button>
+
+          <button
+            role="tab"
+            type="button"
+            aria-selected={activeTab === "archive"}
+            onClick={() => setActiveTab("archive")}
+            className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-pill font-sans text-ui-13 font-medium border transition-colors ${
+              activeTab === "archive"
+                ? "bg-glass-hover border-rim-active text-text-hi"
+                : "border-transparent text-text-md hover:text-text-hi"
+            }`}
+          >
+            <Archive className="w-4 h-4" strokeWidth={1.6} />
+            <span>Past Archive</span>
+            <span className="text-ui-12 tabular-nums">
+              ({data.pastArchive.length})
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {visibleEvents.length === 0 ? (
+        <div className="p-10 rounded-panel ember-glass flex flex-col items-center justify-center gap-2 text-center">
+          <Trophy className="w-5 h-5 text-accent" strokeWidth={1.6} />
+          <p className="font-serif text-display-24 text-text-hi">
+            No {activeTab === "upcoming" ? "upcoming events" : "archived events"} yet
+          </p>
+          <p className="font-sans text-ui-13 text-text-md">
+            Dictate or type an event on Home to organize it here automatically.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          {visibleEvents.map((event) => (
+            <EventCard key={event.id} event={event} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
