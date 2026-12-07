@@ -26,6 +26,7 @@ import {
 import { useLumen } from "@/components/lumen/LumenContext";
 import { VoiceCaptureModal } from "@/components/lumen/VoiceCaptureModal";
 import { CommandPaletteModal } from "@/components/lumen/CommandPaletteModal";
+import { Obsidian3DBackground } from "@/components/lumen/Obsidian3DBackground";
 
 const SIDEBAR_NAV = [
   { href: "/", label: "Home (AI)", icon: Home },
@@ -70,7 +71,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
 
   const [collapsed, setCollapsed] = useState(false);
 
-  const wallpaperUrl = customWallpaper || "/images/ember-fire.svg";
+  const wallpaperUrl = customWallpaper || "/images/obsidian-3d-bg.jpg";
   const isHome = pathname === "/";
 
   const handleQuickNew = () => {
@@ -86,50 +87,8 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative min-h-screen w-full bg-canvas text-text-hi overflow-x-hidden">
-      {/* PURE RED FIRE WALLPAPER (Crisp, unblurred, no orange) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-canvas"
-      >
-        <div className="ember-fire-fallback absolute inset-0" />
-
-        {/* Right Full-Bleed Red Fire Image (~65% width) fading left */}
-        <div
-          className="absolute inset-y-0 right-0 w-[68vw] max-w-[1150px] bg-cover bg-center opacity-90"
-          style={{
-            backgroundImage: `url("${wallpaperUrl}")`,
-            WebkitMaskImage:
-              "linear-gradient(to left, rgba(0,0,0,1) 28%, rgba(0,0,0,0.45) 68%, transparent 100%)",
-            maskImage:
-              "linear-gradient(to left, rgba(0,0,0,1) 28%, rgba(0,0,0,0.45) 68%, transparent 100%)",
-          }}
-        />
-
-        {/* Bottom-Left Mirrored Copy (55% opacity, rotated 12deg, fading upward) */}
-        <div
-          className="absolute -bottom-24 -left-24 w-[52vw] h-[52vh] bg-cover bg-center opacity-55"
-          style={{
-            backgroundImage: `url("${wallpaperUrl}")`,
-            transform: "scaleX(-1) rotate(12deg)",
-            WebkitMaskImage:
-              "linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.35) 58%, transparent 100%)",
-            maskImage:
-              "linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.35) 58%, transparent 100%)",
-          }}
-        />
-
-        {/* Center Dark Radial Vignette */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle at 46% 45%, rgba(8, 8, 10, 0.50) 0%, rgba(8, 8, 10, 0.18) 55%, transparent 85%)",
-          }}
-        />
-
-        {/* 40% Fractal-Noise Grain Overlay */}
-        <div className="ember-noise absolute inset-0" />
-      </div>
+      {/* 4K UHD 3D Smoked Obsidian & Volumetric Particle Background */}
+      <Obsidian3DBackground wallpaperUrl={wallpaperUrl} />
 
       {/* Main Layout Shell */}
       <div className="relative z-10 max-w-[1600px] mx-auto min-h-screen flex gap-5 px-3 sm:px-5 pt-4 pb-28">
