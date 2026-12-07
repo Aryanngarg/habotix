@@ -323,7 +323,7 @@ export function VoiceCaptureModal() {
                         y1={y1}
                         x2={x2}
                         y2={y2}
-                        stroke={lit ? "#F59E0B" : "rgba(255,168,130,0.18)"}
+                        stroke={lit ? "#34D399" : "rgba(110,231,183,0.18)"}
                         strokeWidth={lit ? 2.4 : 1.5}
                         strokeLinecap="round"
                       />

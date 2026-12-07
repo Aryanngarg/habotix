@@ -9,7 +9,6 @@ import {
   FileText,
   Home,
   Network,
-  Palette,
   Search,
   Sparkles,
   TrendingUp,
@@ -17,13 +16,12 @@ import {
 import { useLumen } from "@/components/lumen/LumenContext";
 
 const SCREEN_SHORTCUTS = [
-  { label: "Dashboard (Hero)", href: "/", icon: Home },
+  { label: "Home (AI)", href: "/", icon: Home },
   { label: "Note Editor", href: "/notes", icon: FileText },
   { label: "Tasks & Kanban", href: "/tasks", icon: CheckSquare },
   { label: "Focus Planner", href: "/calendar", icon: Calendar },
   { label: "Insights Dashboard", href: "/insights", icon: TrendingUp },
   { label: "Knowledge Graph", href: "/graph", icon: Network },
-  { label: "Assets & Style Guide", href: "/style-guide", icon: Palette },
 ];
 
 export function CommandPaletteModal() {
@@ -91,7 +89,7 @@ export function CommandPaletteModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-panel ember-glass overflow-hidden"
+        className="w-full max-w-2xl rounded-panel ember-glass liquid-enter overflow-hidden"
       >
         <div className="flex items-center gap-3 px-5 py-3.5 border-b border-rim">
           <button
@@ -158,7 +156,7 @@ export function CommandPaletteModal() {
               className="p-4 rounded-inner border border-accent-30 flex flex-col gap-3"
               style={{
                 background:
-                  "linear-gradient(145deg, rgba(245, 158, 11, 0.14) 0%, rgba(22, 13, 14, 0.85) 100%)",
+                  "linear-gradient(145deg, rgba(52, 211, 153, 0.14) 0%, rgba(9, 20, 14, 0.85) 100%)",
               }}
             >
               <div className="flex items-center gap-2">

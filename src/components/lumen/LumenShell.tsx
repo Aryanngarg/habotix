@@ -15,7 +15,6 @@ import {
   LayoutDashboard,
   Mic,
   Network,
-  Palette,
   Pencil,
   Plus,
   Repeat,
@@ -124,7 +123,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 46% 45%, rgba(15, 9, 9, 0.55) 0%, rgba(15, 9, 9, 0.22) 55%, transparent 85%)",
+              "radial-gradient(circle at 46% 45%, rgba(6, 13, 9, 0.52) 0%, rgba(6, 13, 9, 0.20) 55%, transparent 85%)",
           }}
         />
 
@@ -168,7 +167,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => setCollapsed((p) => !p)}
                   aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                  className="w-7 h-7 rounded-full border border-rim text-text-md hover:text-text-hi hover:border-rim-active flex items-center justify-center transition-colors shrink-0"
+                  className="w-8 h-8 rounded-full liquid-icon text-text-md hover:text-text-hi flex items-center justify-center shrink-0"
                 >
                   {collapsed ? (
                     <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.6} />
@@ -256,30 +255,6 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                   );
                 })}
               </div>
-
-              <div className="flex flex-col gap-1 pt-2 border-t border-rim">
-                <Link
-                  href="/style-guide"
-                  title="Style Guide"
-                  aria-current={pathname === "/style-guide" ? "page" : undefined}
-                  className={`h-9 px-3 rounded-pill flex items-center gap-3 border transition-colors ${
-                    pathname === "/style-guide"
-                      ? "bg-glass-hover border-rim-active text-text-hi font-medium"
-                      : "border-transparent text-text-md hover:text-text-hi hover:bg-glass-hover/50"
-                  }`}
-                >
-                  <Palette
-                    className={`w-4 h-4 shrink-0 ${
-                      pathname === "/style-guide" ? "text-accent" : ""
-                    }`}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                  />
-                  {!collapsed ? (
-                    <span className="font-sans text-ui-12 truncate">Style Guide</span>
-                  ) : null}
-                </Link>
-              </div>
             </div>
 
             {/* Bottom Profile Card -> /profile (Edit Profile) */}
@@ -297,7 +272,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                 <span
                   className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center font-sans text-ui-12 font-semibold text-accent-ink"
                   style={{
-                    background: "linear-gradient(135deg, #F59E0B 0%, #E11D48 100%)",
+                    background: "linear-gradient(135deg, #34D399 0%, #059669 100%)",
                   }}
                 >
                   {profileInitials}

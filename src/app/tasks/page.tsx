@@ -378,7 +378,7 @@ export default function TasksPage() {
                             [key]: !prev[key],
                           }))
                         }
-                        className="accent-[#F59E0B]"
+                        className="accent-[#34D399]"
                       />
                     </label>
                   )

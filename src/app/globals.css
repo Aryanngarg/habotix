@@ -5,38 +5,38 @@
 @tailwind utilities;
 
 :root {
-  /* Ember & Obsidian Glass Tokens */
-  --canvas: #0F0909;
-  --glass: rgba(22, 13, 14, 0.78);
-  --glass-hover: rgba(46, 23, 24, 0.85);
-  --rim: rgba(255, 168, 130, 0.14);
-  --rim-active: rgba(255, 168, 130, 0.30);
+  /* Emerald Green Liquid Glass Tokens */
+  --canvas: #060D09;
+  --glass: rgba(11, 24, 17, 0.56);
+  --glass-hover: rgba(18, 42, 30, 0.72);
+  --rim: rgba(110, 231, 183, 0.18);
+  --rim-active: rgba(52, 211, 153, 0.42);
 
-  --accent: #F59E0B;
-  --accent-alt: #FF7A45;
-  --accent-soft: rgba(245, 158, 11, 0.15);
-  --accent-30: rgba(245, 158, 11, 0.30);
-  --accent-60: rgba(245, 158, 11, 0.60);
-  --accent-ink: #1A0A05;
+  --accent: #34D399;
+  --accent-alt: #10B981;
+  --accent-soft: rgba(52, 211, 153, 0.15);
+  --accent-30: rgba(52, 211, 153, 0.30);
+  --accent-60: rgba(52, 211, 153, 0.60);
+  --accent-ink: #04150D;
 
-  --rose: #FB7185;
-  --rose-deep: #E11D48;
-  --rose-soft: rgba(251, 113, 133, 0.15);
+  --rose: #6EE7B7;
+  --rose-deep: #059669;
+  --rose-soft: rgba(110, 231, 183, 0.15);
 
-  --text-hi: #FAF4F0;
-  --text-md: #B89F9A;
+  --text-hi: #ECFDF5;
+  --text-md: #94B8A7;
 
-  /* Tag Palette (15% fill + matching text) */
+  /* Tag Palette (Green-harmonized 15% fill + matching text) */
   --tag-sage: #34D399;
-  --tag-sage-bg: rgba(52, 211, 153, 0.15);
-  --tag-gold: #FBBF24;
-  --tag-gold-bg: rgba(251, 191, 36, 0.15);
-  --tag-coral: #FB7185;
-  --tag-coral-bg: rgba(251, 113, 133, 0.15);
-  --tag-lavender: #C084FC;
-  --tag-lavender-bg: rgba(192, 132, 252, 0.15);
+  --tag-sage-bg: rgba(52, 211, 153, 0.16);
+  --tag-gold: #6EE7B7;
+  --tag-gold-bg: rgba(110, 231, 183, 0.15);
+  --tag-coral: #A7F3D0;
+  --tag-coral-bg: rgba(167, 243, 208, 0.14);
+  --tag-lavender: #2DD4BF;
+  --tag-lavender-bg: rgba(45, 212, 191, 0.15);
 
-  --shadow-glass: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --shadow-glass: 0 20px 60px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(110, 231, 183, 0.08);
 }
 
 @layer base {
@@ -56,51 +56,108 @@
   }
 }
 
-/* Smoked Glass Panel & Copper Rim */
+/* Liquid Glass Surface with Specular Rim & Refractive Sheen */
 .ember-glass {
-  background-color: var(--glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 48, 34, 0.58) 0%,
+    rgba(9, 20, 14, 0.68) 100%
+  );
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
   border: 1px solid var(--rim);
-  box-shadow: var(--shadow-glass);
+  box-shadow:
+    inset 0 1px 1px rgba(236, 253, 245, 0.18),
+    inset 0 -1px 1px rgba(52, 211, 153, 0.08),
+    var(--shadow-glass);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease-out,
+    border-color 220ms ease-out,
+    box-shadow 220ms ease-out;
 }
 
 .ember-glass-interactive {
-  background-color: var(--glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(22, 48, 34, 0.58) 0%,
+    rgba(9, 20, 14, 0.68) 100%
+  );
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
   border: 1px solid var(--rim);
-  box-shadow: var(--shadow-glass);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease-out,
-    border-color 180ms ease-out;
+  box-shadow:
+    inset 0 1px 1px rgba(236, 253, 245, 0.18),
+    inset 0 -1px 1px rgba(52, 211, 153, 0.08),
+    var(--shadow-glass);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease-out,
+    border-color 220ms ease-out,
+    box-shadow 220ms ease-out;
 }
 
 .ember-glass-interactive:hover {
-  background-color: var(--glass-hover);
+  background: linear-gradient(
+    145deg,
+    rgba(28, 64, 45, 0.72) 0%,
+    rgba(12, 29, 20, 0.78) 100%
+  );
   border-color: var(--rim-active);
   transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 2px rgba(236, 253, 245, 0.28),
+    0 24px 64px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(52, 211, 153, 0.14);
 }
 
-/* 40% Fractal-Noise Grain Overlay */
+/* Liquid Glass Icon Button */
+.liquid-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 211, 153, 0.16) 0%,
+    rgba(11, 24, 17, 0.65) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  box-shadow:
+    inset 0 1px 1px rgba(236, 253, 245, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.liquid-icon:hover {
+  transform: translateY(-1px) scale(1.04);
+  border-color: var(--rim-active);
+  box-shadow:
+    inset 0 1px 2px rgba(236, 253, 245, 0.35),
+    0 10px 28px rgba(52, 211, 153, 0.22);
+}
+
+/* Fractal-Noise Grain Overlay */
 .ember-noise {
-  opacity: 0.40;
+  opacity: 0.25;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Red Grain Cover for Featured Cards & Voice Dial */
+/* Emerald Grain Cover for Featured Cards & Voice Dial */
 .ember-cover-fire {
   background:
-    radial-gradient(circle at 78% 22%, rgba(220, 38, 38, 0.72) 0%, rgba(153, 27, 27, 0.35) 48%, transparent 78%),
-    radial-gradient(circle at 20% 84%, rgba(225, 29, 72, 0.32) 0%, transparent 62%),
-    linear-gradient(155deg, rgba(46, 16, 18, 0.96) 0%, #0F0909 100%);
+    radial-gradient(circle at 78% 22%, rgba(16, 185, 129, 0.55) 0%, rgba(6, 95, 70, 0.35) 48%, transparent 78%),
+    radial-gradient(circle at 20% 84%, rgba(52, 211, 153, 0.26) 0%, transparent 62%),
+    linear-gradient(155deg, rgba(12, 34, 24, 0.96) 0%, #060D09 100%);
 }
 
-/* Fallback pure red fire texture underneath image (no blur, no orange) */
+/* Fallback emerald texture underneath image */
 .ember-fire-fallback {
   background:
-    radial-gradient(ellipse 65% 75% at 88% 45%, rgba(185, 28, 28, 0.55) 0%, rgba(127, 29, 29, 0.28) 46%, transparent 78%);
+    radial-gradient(ellipse 65% 75% at 88% 45%, rgba(16, 185, 129, 0.42) 0%, rgba(6, 78, 59, 0.24) 46%, transparent 78%);
 }
 
 .tabular-nums {
@@ -109,15 +166,43 @@
 
 @keyframes emberPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.48);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.48);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+    box-shadow: 0 0 0 12px rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes liquidFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes liquidFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
 .ember-pulse {
   animation: emberPulse 2s ease-out infinite;
+}
+
+.liquid-float {
+  animation: liquidFloat 5s ease-in-out infinite;
+}
+
+.liquid-enter {
+  animation: liquidFadeUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

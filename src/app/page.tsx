@@ -333,10 +333,10 @@ export default function PersonalManagerHomePage() {
 
   return (
     <div className="min-h-[calc(100vh-8rem)] flex flex-col items-center justify-center px-2">
-      <div className="w-full max-w-2xl flex flex-col gap-6">
+      <div className="w-full max-w-2xl flex flex-col gap-6 liquid-enter">
         {/* Clean Minimalist Header */}
         <div className="text-center flex flex-col items-center gap-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-pill ember-glass font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill ember-glass liquid-float font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
             <Sparkles className="w-3.5 h-3.5 text-accent" strokeWidth={1.6} />
             <span>Personal Manager AI</span>
           </div>
@@ -417,7 +417,7 @@ export default function PersonalManagerHomePage() {
                 disabled={isSending}
                 aria-label="Record voice command"
                 title="Record voice command"
-                className="w-11 h-11 rounded-full bg-accent text-accent-ink shadow-amber flex items-center justify-center shrink-0 hover:scale-105 transition-transform disabled:opacity-50"
+                className="w-11 h-11 rounded-full liquid-icon text-accent flex items-center justify-center shrink-0 disabled:opacity-50"
               >
                 <Mic className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
               </button>
@@ -427,7 +427,7 @@ export default function PersonalManagerHomePage() {
                 onClick={stopRecording}
                 aria-label="Stop recording"
                 title="Stop recording"
-                className="w-11 h-11 rounded-full bg-rose-deep text-text-hi ember-pulse flex items-center justify-center shrink-0"
+                className="w-11 h-11 rounded-full bg-accent text-accent-ink ember-pulse flex items-center justify-center shrink-0"
               >
                 <Square className="w-4 h-4 fill-current" aria-hidden="true" />
               </button>

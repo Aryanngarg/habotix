@@ -1,30 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="crimsonFlameA" x1="0%" y1="100%" x2="80%" y2="0%">
-      <stop offset="0%" stop-color="#450A0A" stop-opacity="0.95" />
-      <stop offset="45%" stop-color="#991B1B" stop-opacity="0.92" />
-      <stop offset="78%" stop-color="#DC2626" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="#E11D48" stop-opacity="0.78" />
+    <linearGradient id="emeraldWaveA" x1="0%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#022C22" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#065F46" stop-opacity="0.90" />
+      <stop offset="78%" stop-color="#10B981" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.70" />
     </linearGradient>
-    <linearGradient id="crimsonFlameB" x1="20%" y1="100%" x2="90%" y2="10%">
-      <stop offset="0%" stop-color="#0F0909" stop-opacity="0" />
-      <stop offset="35%" stop-color="#7F1D1D" stop-opacity="0.85" />
-      <stop offset="75%" stop-color="#B91C1C" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.72" />
-    </linearGradient>
-    <linearGradient id="crimsonCore" x1="50%" y1="100%" x2="50%" y2="0%">
-      <stop offset="0%" stop-color="#7F1D1D" stop-opacity="0.9" />
-      <stop offset="55%" stop-color="#DC2626" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.65" />
+    <linearGradient id="emeraldWaveB" x1="20%" y1="100%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#060D09" stop-opacity="0" />
+      <stop offset="35%" stop-color="#064E3B" stop-opacity="0.85" />
+      <stop offset="75%" stop-color="#059669" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.60" />
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="1200" fill="#0F0909" />
+  <rect width="1200" height="1200" fill="#060D09" />
 
-  <!-- Sharp, unblurred crimson-red flame tongues -->
-  <path d="M420 1200 C510 920, 620 790, 690 540 C740 360, 720 190, 830 40 C860 220, 920 340, 990 520 C1060 700, 1130 920, 1200 1200 Z" fill="url(#crimsonFlameA)" />
-  <path d="M560 1200 C610 960, 740 820, 810 590 C870 390, 860 220, 960 90 C1010 260, 1080 430, 1150 640 C1180 760, 1200 960, 1200 1200 Z" fill="url(#crimsonFlameB)" />
-  <path d="M680 1200 C720 980, 820 860, 890 660 C950 490, 970 310, 1060 180 C1100 350, 1150 540, 1200 780 L1200 1200 Z" fill="url(#crimsonCore)" />
-  <path d="M320 1200 C430 990, 520 880, 580 710 C620 590, 610 470, 670 340 C710 490, 760 660, 810 860 C840 980, 860 1090, 890 1200 Z" fill="#991B1B" opacity="0.62" />
-  <path d="M770 1200 C810 1030, 890 910, 950 740 C990 620, 1020 470, 1090 360 C1120 510, 1160 690, 1200 900 L1200 1200 Z" fill="#EF4444" opacity="0.45" />
+  <!-- Crisp emerald green liquid-aura ribbons -->
+  <path d="M420 1200 C510 920, 620 790, 690 540 C740 360, 720 190, 830 40 C860 220, 920 340, 990 520 C1060 700, 1130 920, 1200 1200 Z" fill="url(#emeraldWaveA)" />
+  <path d="M560 1200 C610 960, 740 820, 810 590 C870 390, 860 220, 960 90 C1010 260, 1080 430, 1150 640 C1180 760, 1200 960, 1200 1200 Z" fill="url(#emeraldWaveB)" />
+  <path d="M320 1200 C430 990, 520 880, 580 710 C620 590, 610 470, 670 340 C710 490, 760 660, 810 860 C840 980, 860 1090, 890 1200 Z" fill="#065F46" opacity="0.58" />
+  <path d="M770 1200 C810 1030, 890 910, 950 740 C990 620, 1020 470, 1090 360 C1120 510, 1160 690, 1200 900 L1200 1200 Z" fill="#34D399" opacity="0.35" />
 </svg>
