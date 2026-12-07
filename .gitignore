@@ -28,6 +28,14 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# local SQLite database
+/life_os.db
+/life_os.db-shm
+/life_os.db-wal
+
+# Netlify local state
+.netlify
+
 # vercel
 .vercel
 

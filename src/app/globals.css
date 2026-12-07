@@ -1,27 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Ember & Obsidian Glass Tokens */
+  --canvas: #0F0909;
+  --glass: rgba(22, 13, 14, 0.78);
+  --glass-hover: rgba(46, 23, 24, 0.85);
+  --rim: rgba(255, 168, 130, 0.14);
+  --rim-active: rgba(255, 168, 130, 0.30);
+
+  --accent: #F59E0B;
+  --accent-alt: #FF7A45;
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --accent-30: rgba(245, 158, 11, 0.30);
+  --accent-60: rgba(245, 158, 11, 0.60);
+  --accent-ink: #1A0A05;
+
+  --rose: #FB7185;
+  --rose-deep: #E11D48;
+  --rose-soft: rgba(251, 113, 133, 0.15);
+
+  --text-hi: #FAF4F0;
+  --text-md: #B89F9A;
+
+  /* Tag Palette (15% fill + matching text) */
+  --tag-sage: #34D399;
+  --tag-sage-bg: rgba(52, 211, 153, 0.15);
+  --tag-gold: #FBBF24;
+  --tag-gold-bg: rgba(251, 191, 36, 0.15);
+  --tag-coral: #FB7185;
+  --tag-coral-bg: rgba(251, 113, 133, 0.15);
+  --tag-lavender: #C084FC;
+  --tag-lavender-bg: rgba(192, 132, 252, 0.15);
+
+  --shadow-glass: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--canvas);
+    color: var(--text-hi);
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--text-hi);
+    font-family: var(--font-geist), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smoked Glass Panel & Copper Rim */
+.ember-glass {
+  background-color: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow-glass);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+.ember-glass-interactive {
+  background-color: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow-glass);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.ember-glass-interactive:hover {
+  background-color: var(--glass-hover);
+  border-color: var(--rim-active);
+  transform: translateY(-4px);
+}
+
+/* 40% Fractal-Noise Grain Overlay */
+.ember-noise {
+  opacity: 0.40;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Red Grain Cover for Featured Cards & Voice Dial */
+.ember-cover-fire {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(225, 29, 72, 0.65) 0%, rgba(245, 158, 11, 0.25) 42%, transparent 74%),
+    radial-gradient(circle at 20% 84%, rgba(255, 122, 69, 0.28) 0%, transparent 60%),
+    linear-gradient(155deg, rgba(46, 23, 24, 0.95) 0%, #0F0909 100%);
+}
+
+/* Fallback CSS fire texture underneath image */
+.ember-fire-fallback {
+  background:
+    radial-gradient(ellipse 65% 75% at 88% 35%, rgba(225, 29, 72, 0.58) 0%, rgba(255, 122, 69, 0.26) 44%, transparent 74%),
+    radial-gradient(ellipse 45% 50% at 72% 72%, rgba(245, 158, 11, 0.22) 0%, transparent 68%);
+  filter: blur(28px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes emberPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.48);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(245, 158, 11, 0);
+  }
+}
+
+.ember-pulse {
+  animation: emberPulse 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
