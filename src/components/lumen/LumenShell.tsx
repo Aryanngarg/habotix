@@ -16,6 +16,7 @@ import {
   Mic,
   Network,
   Palette,
+  Pencil,
   Plus,
   Repeat,
   TrendingUp,
@@ -49,6 +50,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const {
+    profile,
     customWallpaper,
     notes,
     setActiveNoteId,
@@ -57,6 +59,15 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
     openPalette,
     toastMessage,
   } = useLumen();
+
+  const profileInitials =
+    profile.name
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0]?.toUpperCase() ?? "")
+      .join("") || "ME";
 
   const [collapsed, setCollapsed] = useState(false);
 
@@ -271,28 +282,43 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Bottom Profile Card */}
+            {/* Bottom Profile Card -> /profile (Edit Profile) */}
             <Link
-              href="/dashboard"
-              className="mt-2 p-2 rounded-inner bg-glass-hover/40 border border-rim hover:border-rim-active flex items-center gap-2.5 transition-colors"
+              href="/profile"
+              title="Edit Profile"
+              aria-current={pathname === "/profile" ? "page" : undefined}
+              className={`mt-2 p-2 rounded-inner border flex items-center justify-between gap-2 transition-colors ${
+                pathname === "/profile"
+                  ? "bg-glass-hover border-rim-active"
+                  : "bg-glass-hover/40 border-rim hover:border-rim-active"
+              }`}
             >
-              <span
-                className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center font-sans text-ui-12 font-semibold text-accent-ink"
-                style={{
-                  background: "linear-gradient(135deg, #F59E0B 0%, #E11D48 100%)",
-                }}
-              >
-                ME
-              </span>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span
+                  className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center font-sans text-ui-12 font-semibold text-accent-ink"
+                  style={{
+                    background: "linear-gradient(135deg, #F59E0B 0%, #E11D48 100%)",
+                  }}
+                >
+                  {profileInitials}
+                </span>
+                {!collapsed ? (
+                  <div className="min-w-0">
+                    <div className="font-sans text-ui-13 font-medium text-text-hi truncate">
+                      {profile.name}
+                    </div>
+                    <div className="font-sans text-ui-11 text-text-md truncate">
+                      {profile.role}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
               {!collapsed ? (
-                <div className="min-w-0">
-                  <div className="font-sans text-ui-13 font-medium text-text-hi truncate">
-                    Second Brain
-                  </div>
-                  <div className="font-sans text-ui-11 text-text-md truncate">
-                    Local SQLite
-                  </div>
-                </div>
+                <Pencil
+                  className="w-3.5 h-3.5 text-text-md shrink-0"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
               ) : null}
             </Link>
           </div>

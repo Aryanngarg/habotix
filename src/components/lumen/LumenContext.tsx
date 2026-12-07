@@ -19,7 +19,21 @@ import {
 export type VoiceModalTab = "record" | "transcript";
 export type PaletteMode = "search" | "ai";
 
+export interface UserProfile {
+  name: string;
+  role: string;
+  dailyCalorieTarget: number;
+}
+
+const DEFAULT_PROFILE: UserProfile = {
+  name: "Your Profile",
+  role: "Edit profile",
+  dailyCalorieTarget: 2000,
+};
+
 interface LumenContextValue {
+  profile: UserProfile;
+  updateProfile: (next: UserProfile) => void;
   customWallpaper: string | null;
   setCustomWallpaper: (url: string | null) => void;
   notes: LumenNote[];
@@ -48,6 +62,7 @@ interface LumenContextValue {
 const LumenContext = createContext<LumenContextValue | null>(null);
 
 export function LumenProvider({ children }: { children: React.ReactNode }) {
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PROFILE);
   const [customWallpaper, setCustomWallpaperState] = useState<string | null>(
     null
   );
@@ -79,7 +94,41 @@ export function LumenProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const saved = window.localStorage.getItem("lumen-ember-wallpaper");
     if (saved) setCustomWallpaperState(saved);
+    const savedProfile = window.localStorage.getItem("habotix-profile");
+    if (savedProfile) {
+      try {
+        const parsed = JSON.parse(savedProfile) as Partial<UserProfile>;
+        setProfile({
+          name: parsed.name?.trim() || DEFAULT_PROFILE.name,
+          role: parsed.role?.trim() || DEFAULT_PROFILE.role,
+          dailyCalorieTarget:
+            typeof parsed.dailyCalorieTarget === "number" &&
+            parsed.dailyCalorieTarget > 0
+              ? parsed.dailyCalorieTarget
+              : DEFAULT_PROFILE.dailyCalorieTarget,
+        });
+      } catch {
+        // Ignore invalid profile JSON
+      }
+    }
   }, []);
+
+  const updateProfile = useCallback(
+    (next: UserProfile) => {
+      const cleaned: UserProfile = {
+        name: next.name.trim() || DEFAULT_PROFILE.name,
+        role: next.role.trim() || DEFAULT_PROFILE.role,
+        dailyCalorieTarget:
+          Number(next.dailyCalorieTarget) > 0
+            ? Number(next.dailyCalorieTarget)
+            : DEFAULT_PROFILE.dailyCalorieTarget,
+      };
+      setProfile(cleaned);
+      window.localStorage.setItem("habotix-profile", JSON.stringify(cleaned));
+      showToast("Profile updated");
+    },
+    [showToast]
+  );
 
   const setCustomWallpaper = useCallback(
     (url: string | null) => {
@@ -233,6 +282,8 @@ export function LumenProvider({ children }: { children: React.ReactNode }) {
   return (
     <LumenContext.Provider
       value={{
+        profile,
+        updateProfile,
         customWallpaper,
         setCustomWallpaper,
         notes,

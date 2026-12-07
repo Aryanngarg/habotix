@@ -36,11 +36,12 @@ async function parseIncomingRequest(
 
     if (audioField instanceof Blob && audioField.size > 0) {
       const arrayBuffer = await audioField.arrayBuffer();
+      const baseMime = (audioField.type || "audio/webm").split(";")[0].trim();
       return {
         inputType: "audio",
         rawText,
         audioBuffer: Buffer.from(arrayBuffer),
-        audioMimeType: audioField.type || "audio/webm",
+        audioMimeType: baseMime || "audio/webm",
       };
     }
 
