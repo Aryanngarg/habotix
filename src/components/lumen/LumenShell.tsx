@@ -71,7 +71,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
 
   const [collapsed, setCollapsed] = useState(false);
 
-  const wallpaperUrl = customWallpaper || "/images/obsidian-3d-bg.jpg";
+  const wallpaperUrl = customWallpaper || "";
   const isHome = pathname === "/";
 
   const handleQuickNew = () => {

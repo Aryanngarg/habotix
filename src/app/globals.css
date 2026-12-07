@@ -303,6 +303,48 @@
   }
 }
 
+@keyframes leafSway3DBack {
+  0%, 100% {
+    transform: perspective(1400px) translate3d(0px, 0px, -40px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.02);
+  }
+  50% {
+    transform: perspective(1400px) translate3d(-14px, -10px, -20px) rotateX(1.8deg) rotateY(-2.4deg) rotateZ(-1.2deg) scale(1.04);
+  }
+}
+
+@keyframes leafSway3DMid {
+  0%, 100% {
+    transform: perspective(1400px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.03);
+  }
+  50% {
+    transform: perspective(1400px) translate3d(16px, -14px, 24px) rotateX(-2.2deg) rotateY(2.8deg) rotateZ(1.4deg) scale(1.05);
+  }
+}
+
+@keyframes leafSway3DFront {
+  0%, 100% {
+    transform: perspective(1400px) translate3d(0px, 0px, 20px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.04);
+  }
+  50% {
+    transform: perspective(1400px) translate3d(-18px, 10px, 48px) rotateX(2.4deg) rotateY(-3.2deg) rotateZ(-1.6deg) scale(1.06);
+  }
+}
+
+.leaf-sway-back {
+  animation: leafSway3DBack 14s ease-in-out infinite;
+  transform-origin: 72% 85%;
+}
+
+.leaf-sway-mid {
+  animation: leafSway3DMid 11s ease-in-out infinite;
+  transform-origin: 76% 88%;
+}
+
+.leaf-sway-front {
+  animation: leafSway3DFront 9s ease-in-out infinite;
+  transform-origin: 82% 90%;
+}
+
 .ember-pulse {
   animation: emberPulse 2s ease-out infinite;
 }

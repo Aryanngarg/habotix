@@ -37,7 +37,7 @@ export function Obsidian3DBackground({
     let pointerClientY = typeof window !== "undefined" ? window.innerHeight * 0.45 : 400;
 
     const handlePointerMove = (e: PointerEvent) => {
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2; // -1 to 1
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       targetX = nx;
       targetY = ny;
@@ -86,33 +86,31 @@ export function Obsidian3DBackground({
     const animate = (now: number) => {
       const elapsed = (now - startTime) * 0.001;
 
-      // Smooth lerp toward pointer
       currentX += (targetX - currentX) * 0.055;
       currentY += (targetY - currentY) * 0.055;
 
-      // Subtle autonomous 3D breathing drift
       const driftX = prefersReducedMotion ? 0 : Math.sin(elapsed * 0.35) * 0.22;
       const driftY = prefersReducedMotion ? 0 : Math.cos(elapsed * 0.28) * 0.18;
 
-      const rx = -(currentY + driftY) * 2.4;
-      const ry = (currentX + driftX) * 3.0;
-      const tx = -(currentX + driftX) * 18;
-      const ty = -(currentY + driftY) * 14;
+      const rx = -(currentY + driftY) * 2.6;
+      const ry = (currentX + driftX) * 3.2;
+      const tx = -(currentX + driftX) * 20;
+      const ty = -(currentY + driftY) * 15;
 
       if (primaryLayerRef.current) {
         primaryLayerRef.current.style.transform = `perspective(1400px) rotateX(${rx.toFixed(
           3
         )}deg) rotateY(${ry.toFixed(3)}deg) translate3d(${tx.toFixed(
           2
-        )}px, ${ty.toFixed(2)}px, 0) scale(1.07)`;
+        )}px, ${ty.toFixed(2)}px, 0) scale(1.06)`;
       }
 
       if (secondaryLayerRef.current) {
         secondaryLayerRef.current.style.transform = `perspective(1400px) rotateX(${(
-          rx * 0.7
-        ).toFixed(3)}deg) rotateY(${(ry * 0.7).toFixed(
+          rx * 0.75
+        ).toFixed(3)}deg) rotateY(${(ry * 0.75).toFixed(
           3
-        )}deg) translate3d(${(-tx * 0.65).toFixed(2)}px, ${(-ty * 0.65).toFixed(
+        )}deg) translate3d(${(-tx * 0.7).toFixed(2)}px, ${(-ty * 0.7).toFixed(
           2
         )}px, 0) scaleX(-1) rotate(12deg)`;
       }
@@ -125,7 +123,6 @@ export function Obsidian3DBackground({
         )}px, rgba(255, 255, 255, 0.055) 0%, rgba(212, 212, 216, 0.02) 38%, transparent 72%)`;
       }
 
-      // Render 3D projected silver particles
       if (ctx && !prefersReducedMotion) {
         ctx.clearRect(0, 0, width, height);
         const focalLength = 520;
@@ -158,7 +155,6 @@ export function Obsidian3DBackground({
 
           projected.push({ sx, sy, scale, alpha: depthAlpha, size: r });
 
-          // Soft specular halo
           const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 3.8);
           grad.addColorStop(0, `rgba(250, 250, 250, ${depthAlpha})`);
           grad.addColorStop(0.45, `rgba(212, 212, 216, ${depthAlpha * 0.35})`);
@@ -170,7 +166,6 @@ export function Obsidian3DBackground({
           ctx.fill();
         }
 
-        // Subtle 3D caustic filament links between nearby foreground particles
         ctx.lineWidth = 0.6;
         for (let i = 0; i < projected.length; i++) {
           const a = projected[i];
@@ -205,6 +200,8 @@ export function Obsidian3DBackground({
     };
   }, []);
 
+  const hasCustomWallpaper = Boolean(wallpaperUrl);
+
   return (
     <div
       aria-hidden="true"
@@ -212,32 +209,143 @@ export function Obsidian3DBackground({
     >
       <div className="ember-fire-fallback absolute inset-0" />
 
-      {/* Primary 4K UHD 3D Smoked Glass Sculpture Layer with 3D Parallax */}
-      <div
-        ref={primaryLayerRef}
-        className="absolute inset-0 bg-cover bg-center opacity-95 will-change-transform"
-        style={{
-          backgroundImage: `url("${wallpaperUrl}")`,
-          filter: "contrast(1.06) brightness(1.03)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 92% 92% at 68% 50%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.22) 100%)",
-          maskImage:
-            "radial-gradient(ellipse 92% 92% at 68% 50%, rgba(0,0,0,1) 35%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.22) 100%)",
-        }}
-      />
+      {hasCustomWallpaper ? (
+        <>
+          <div
+            ref={primaryLayerRef}
+            className="absolute inset-0 bg-cover bg-center opacity-95 will-change-transform"
+            style={{
+              backgroundImage: `url("${wallpaperUrl}")`,
+              filter: "contrast(1.06) brightness(1.03)",
+            }}
+          />
+          <div
+            ref={secondaryLayerRef}
+            className="absolute -bottom-24 -left-24 w-[54vw] h-[54vh] bg-cover bg-center opacity-40 will-change-transform"
+            style={{
+              backgroundImage: `url("${wallpaperUrl}")`,
+              WebkitMaskImage:
+                "linear-gradient(to top, rgba(0,0,0,0.90) 10%, rgba(0,0,0,0.30) 58%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to top, rgba(0,0,0,0.90) 10%, rgba(0,0,0,0.30) 58%, transparent 100%)",
+            }}
+          />
+        </>
+      ) : (
+        <>
+          {/* Primary Right-Side 3D Moving Smoked-Glass Leaf Blades */}
+          <div
+            ref={primaryLayerRef}
+            className="absolute inset-y-0 right-0 w-[74vw] max-w-[1260px] will-change-transform"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to left, rgba(0,0,0,1) 36%, rgba(0,0,0,0.58) 72%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to left, rgba(0,0,0,1) 36%, rgba(0,0,0,0.58) 72%, transparent 100%)",
+            }}
+          >
+            <svg
+              viewBox="0 0 1200 1200"
+              preserveAspectRatio="xMidYMid slice"
+              className="w-full h-full overflow-visible"
+            >
+              <defs>
+                <linearGradient id="leafBackGrad" x1="15%" y1="100%" x2="85%" y2="5%">
+                  <stop offset="0%" stopColor="#08080A" stopOpacity="0" />
+                  <stop offset="35%" stopColor="#1B1C21" stopOpacity="0.82" />
+                  <stop offset="76%" stopColor="#383942" stopOpacity="0.88" />
+                  <stop offset="100%" stopColor="#71717A" stopOpacity="0.58" />
+                </linearGradient>
+                <linearGradient id="leafMidGrad" x1="0%" y1="100%" x2="85%" y2="0%">
+                  <stop offset="0%" stopColor="#0D0D10" stopOpacity="0.95" />
+                  <stop offset="48%" stopColor="#24252B" stopOpacity="0.88" />
+                  <stop offset="84%" stopColor="#4F505A" stopOpacity="0.76" />
+                  <stop offset="100%" stopColor="#A1A1AA" stopOpacity="0.62" />
+                </linearGradient>
+                <linearGradient id="leafFrontGrad" x1="20%" y1="100%" x2="80%" y2="10%">
+                  <stop offset="0%" stopColor="#08080A" stopOpacity="0" />
+                  <stop offset="52%" stopColor="#2F3038" stopOpacity="0.72" />
+                  <stop offset="88%" stopColor="#71717A" stopOpacity="0.52" />
+                  <stop offset="100%" stopColor="#E4E4E7" stopOpacity="0.46" />
+                </linearGradient>
+                <linearGradient id="leafRim" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.02" />
+                  <stop offset="55%" stopColor="#E4E4E7" stopOpacity="0.24" />
+                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.48" />
+                </linearGradient>
+              </defs>
 
-      {/* Secondary Depth-Offset Mirrored 3D Ribbon Layer */}
-      <div
-        ref={secondaryLayerRef}
-        className="absolute -bottom-24 -left-24 w-[54vw] h-[54vh] bg-cover bg-center opacity-40 will-change-transform"
-        style={{
-          backgroundImage: `url("${wallpaperUrl}")`,
-          WebkitMaskImage:
-            "linear-gradient(to top, rgba(0,0,0,0.90) 10%, rgba(0,0,0,0.30) 58%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to top, rgba(0,0,0,0.90) 10%, rgba(0,0,0,0.30) 58%, transparent 100%)",
-        }}
-      />
+              {/* Back 3D Depth Leaf Plane */}
+              <g className="leaf-sway-back">
+                <path
+                  d="M310 1200 C425 990, 515 880, 575 710 C615 590, 605 470, 665 340 C705 490, 755 660, 805 860 C835 980, 855 1090, 885 1200 Z"
+                  fill="#18181C"
+                  opacity="0.64"
+                />
+                <path
+                  d="M440 1200 C510 920, 620 790, 690 540 C740 360, 730 180, 840 30 C875 215, 935 345, 1005 530 C1070 705, 1135 925, 1200 1200 Z"
+                  fill="url(#leafBackGrad)"
+                  stroke="url(#leafRim)"
+                  strokeWidth="1.2"
+                />
+              </g>
+
+              {/* Mid 3D Depth Leaf Plane */}
+              <g className="leaf-sway-mid">
+                <path
+                  d="M560 1200 C615 950, 740 810, 815 585 C875 390, 870 215, 970 85 C1020 260, 1085 430, 1155 645 C1185 765, 1200 960, 1200 1200 Z"
+                  fill="url(#leafMidGrad)"
+                  stroke="url(#leafRim)"
+                  strokeWidth="1.4"
+                />
+              </g>
+
+              {/* Front 3D Depth Specular Leaf Blade */}
+              <g className="leaf-sway-front">
+                <path
+                  d="M720 1200 C760 990, 850 860, 920 660 C980 490, 1000 315, 1085 185 C1120 355, 1165 545, 1200 785 L1200 1200 Z"
+                  fill="url(#leafFrontGrad)"
+                  stroke="url(#leafRim)"
+                  strokeWidth="1.6"
+                />
+              </g>
+            </svg>
+          </div>
+
+          {/* Secondary Bottom-Left 3D Moving Mirrored Leaf Wave */}
+          <div
+            ref={secondaryLayerRef}
+            className="absolute -bottom-24 -left-24 w-[54vw] h-[54vh] opacity-55 will-change-transform"
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.35) 58%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to top, rgba(0,0,0,0.95) 10%, rgba(0,0,0,0.35) 58%, transparent 100%)",
+            }}
+          >
+            <svg
+              viewBox="0 0 1200 1200"
+              preserveAspectRatio="xMidYMid slice"
+              className="w-full h-full overflow-visible"
+            >
+              <g className="leaf-sway-mid">
+                <path
+                  d="M440 1200 C510 920, 620 790, 690 540 C740 360, 730 180, 840 30 C875 215, 935 345, 1005 530 C1070 705, 1135 925, 1200 1200 Z"
+                  fill="url(#leafBackGrad)"
+                  stroke="url(#leafRim)"
+                  strokeWidth="1.2"
+                />
+                <path
+                  d="M560 1200 C615 950, 740 810, 815 585 C875 390, 870 215, 970 85 C1020 260, 1085 430, 1155 645 C1185 765, 1200 960, 1200 1200 Z"
+                  fill="url(#leafMidGrad)"
+                  stroke="url(#leafRim)"
+                  strokeWidth="1.2"
+                />
+              </g>
+            </svg>
+          </div>
+        </>
+      )}
 
       {/* Interactive Volumetric Silver Rim-Light */}
       <div ref={glowLayerRef} className="absolute inset-0 transition-opacity duration-300" />
@@ -250,7 +358,7 @@ export function Obsidian3DBackground({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 46% 45%, rgba(8, 8, 10, 0.42) 0%, rgba(8, 8, 10, 0.14) 55%, transparent 85%)",
+            "radial-gradient(circle at 46% 45%, rgba(8, 8, 10, 0.45) 0%, rgba(8, 8, 10, 0.16) 55%, transparent 85%)",
         }}
       />
 
