@@ -81,7 +81,7 @@ export default function ProfilePage() {
         <div
           className="w-16 h-16 rounded-full shrink-0 flex items-center justify-center font-serif text-display-24 text-accent-ink shadow-amber"
           style={{
-            background: "linear-gradient(135deg, #34D399 0%, #059669 100%)",
+            background: "linear-gradient(135deg, #EF4444 0%, #DC2626 100%)",
           }}
         >
           {getInitials(name)}

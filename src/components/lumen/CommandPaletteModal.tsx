@@ -154,7 +154,7 @@ export function CommandPaletteModal() {
               className="p-4 rounded-inner border border-accent-30 flex flex-col gap-3"
               style={{
                 background:
-                  "linear-gradient(145deg, rgba(52, 211, 153, 0.14) 0%, rgba(9, 20, 14, 0.85) 100%)",
+                  "linear-gradient(145deg, rgba(239, 68, 68, 0.14) 0%, rgba(16, 10, 12, 0.85) 100%)",
               }}
             >
               <div className="flex items-center gap-2">

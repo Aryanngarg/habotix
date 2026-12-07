@@ -184,17 +184,17 @@ export function MatchBadge({
           cx="8"
           cy="7"
           r="5.5"
-          stroke="#6EE7B7"
+          stroke="#F87171"
           strokeWidth="1.2"
-          fill="rgba(110,231,183,0.16)"
+          fill="rgba(248,113,113,0.16)"
         />
         <circle
           cx="16"
           cy="7"
           r="5.5"
-          stroke="#34D399"
+          stroke="#EF4444"
           strokeWidth="1.2"
-          fill="rgba(52,211,153,0.18)"
+          fill="rgba(239,68,68,0.18)"
         />
       </svg>
       <span className="inline-flex items-center gap-1 font-sans text-ui-12 font-semibold text-rose tabular-nums">

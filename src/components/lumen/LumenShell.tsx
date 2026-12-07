@@ -123,7 +123,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 46% 45%, rgba(7, 13, 7, 0.50) 0%, rgba(7, 13, 7, 0.18) 55%, transparent 85%)",
+              "radial-gradient(circle at 46% 45%, rgba(10, 6, 7, 0.50) 0%, rgba(10, 6, 7, 0.18) 55%, transparent 85%)",
           }}
         />
 
@@ -140,7 +140,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
             collapsed ? "w-16" : "w-[236px]"
           }`}
         >
-          <div className="sticky top-4 h-[calc(100vh-2rem)] rounded-panel ember-glass p-3 flex flex-col justify-between overflow-hidden">
+          <div className="sticky top-4 h-[calc(100vh-2rem)] rounded-panel ember-glass sidebar-panel p-3 flex flex-col justify-between overflow-hidden">
             <div className="flex flex-col gap-4 overflow-y-auto no-scrollbar">
               {/* Brand + Collapse Chevron */}
               <div
@@ -192,7 +192,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       title={item.label}
                       aria-current={active ? "page" : undefined}
-                      className={`h-9 px-3 rounded-pill flex items-center gap-3 border transition-all duration-fast ${
+                      className={`sidebar-nav-item h-9 px-3 rounded-pill flex items-center gap-3 border transition-all duration-fast ${
                         active
                           ? "bg-glass-hover border-rim-active text-text-hi font-medium"
                           : "border-transparent text-text-md hover:text-text-hi hover:bg-glass-hover/50"
@@ -233,7 +233,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       title={item.label}
                       aria-current={active ? "page" : undefined}
-                      className={`h-9 px-3 rounded-pill flex items-center gap-3 border transition-colors ${
+                      className={`sidebar-nav-item h-9 px-3 rounded-pill flex items-center gap-3 border transition-colors ${
                         active
                           ? "bg-glass-hover border-rim-active text-text-hi font-medium"
                           : "border-transparent text-text-md hover:text-text-hi hover:bg-glass-hover/50"
@@ -262,7 +262,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
               href="/profile"
               title="Edit Profile"
               aria-current={pathname === "/profile" ? "page" : undefined}
-              className={`mt-2 p-2 rounded-inner border flex items-center justify-between gap-2 transition-colors ${
+              className={`sidebar-nav-item mt-2 p-2 rounded-inner border flex items-center justify-between gap-2 transition-colors ${
                 pathname === "/profile"
                   ? "bg-glass-hover border-rim-active"
                   : "bg-glass-hover/40 border-rim hover:border-rim-active"

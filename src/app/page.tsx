@@ -451,7 +451,7 @@ export default function PersonalManagerHomePage() {
               type="submit"
               disabled={isSending || isRecording || (!command.trim() && !audioBlob)}
               aria-label="Send command"
-              className="h-11 px-5 rounded-pill liquid-icon text-text-hi font-sans text-ui-13 font-semibold inline-flex items-center gap-1.5 disabled:opacity-45 shrink-0"
+              className="h-11 px-5 rounded-pill bg-accent text-accent-ink shadow-amber hover:bg-accent-alt hover:-translate-y-0.5 transition-all duration-fast font-sans text-ui-13 font-semibold inline-flex items-center gap-1.5 disabled:opacity-45 disabled:hover:translate-y-0 shrink-0"
             >
               {isSending ? (
                 <>

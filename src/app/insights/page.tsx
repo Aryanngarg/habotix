@@ -15,11 +15,11 @@ import {
 type RangeOption = "Today" | "Last 10 days" | "Month";
 
 function getHeatColor(value: number): string {
-  if (value >= 85) return "#34D399";
-  if (value >= 65) return "rgba(52, 211, 153, 0.60)";
-  if (value >= 40) return "rgba(52, 211, 153, 0.30)";
-  if (value >= 20) return "rgba(52, 211, 153, 0.15)";
-  return "rgba(110, 231, 183, 0.06)";
+  if (value >= 85) return "#EF4444";
+  if (value >= 65) return "rgba(239, 68, 68, 0.60)";
+  if (value >= 40) return "rgba(239, 68, 68, 0.30)";
+  if (value >= 20) return "rgba(239, 68, 68, 0.15)";
+  return "rgba(248, 113, 113, 0.06)";
 }
 
 export default function InsightsPage() {
@@ -62,7 +62,7 @@ export default function InsightsPage() {
           <div
             className="w-12 h-12 rounded-full text-accent-ink flex items-center justify-center font-sans text-ui-14 font-semibold"
             style={{
-              background: "linear-gradient(135deg, #34D399 0%, #059669 100%)",
+              background: "linear-gradient(135deg, #EF4444 0%, #DC2626 100%)",
             }}
           >
             NR
@@ -157,12 +157,12 @@ export default function InsightsPage() {
                       r={isAmber ? 6 : 5}
                       fill={
                         isAmber
-                          ? "#34D399"
+                          ? "#EF4444"
                           : isOutline
                           ? "transparent"
-                          : "#94B8A7"
+                          : "#B5A3A6"
                       }
-                      stroke={isOutline ? "#34D399" : "none"}
+                      stroke={isOutline ? "#EF4444" : "none"}
                       strokeWidth={isOutline ? 1.5 : 0}
                     />
                     <text
@@ -254,8 +254,8 @@ export default function InsightsPage() {
 
                 <polygon
                   points={radarPolygon}
-                  fill="rgba(52, 211, 153, 0.30)"
-                  stroke="#34D399"
+                  fill="rgba(239, 68, 68, 0.30)"
+                  stroke="#EF4444"
                   strokeWidth={2}
                 />
 
@@ -265,7 +265,7 @@ export default function InsightsPage() {
                     cx={pt.x}
                     cy={pt.y}
                     r={3.5}
-                    fill="#34D399"
+                    fill="#EF4444"
                   />
                 ))}
               </svg>
