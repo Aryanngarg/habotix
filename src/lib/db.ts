@@ -1,4 +1,6 @@
 import Database from "better-sqlite3";
+import fs from "fs";
+import os from "os";
 import path from "path";
 
 export type EventType = "Meeting" | "Hackathon" | "Conference";
@@ -118,7 +120,21 @@ export type CreateLearningInput = {
 
 export type UpdateLearningInput = Partial<CreateLearningInput>;
 
-const DB_PATH = path.resolve(process.cwd(), "life_os.db");
+function resolveDbPath(): string {
+  const cwd = process.cwd();
+  const isServerless = Boolean(
+    process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME
+  );
+  if (isServerless) {
+    return path.join(os.tmpdir(), "life_os.db");
+  }
+  try {
+    fs.accessSync(cwd, fs.constants.W_OK);
+    return path.resolve(cwd, "life_os.db");
+  } catch {
+    return path.join(os.tmpdir(), "life_os.db");
+  }
+}
 
 declare global {
   // eslint-disable-next-line no-var
@@ -235,8 +251,17 @@ function runMigrations(db: Database.Database): void {
  */
 export function getDb(): Database.Database {
   if (!globalThis.__lifeOsDb) {
-    const db = new Database(DB_PATH);
-    db.pragma("journal_mode = WAL");
+    let db: Database.Database;
+    try {
+      db = new Database(resolveDbPath());
+      db.pragma("journal_mode = WAL");
+    } catch {
+      try {
+        db = new Database(path.join(os.tmpdir(), "life_os.db"));
+      } catch {
+        db = new Database(":memory:");
+      }
+    }
     db.pragma("foreign_keys = ON");
     runMigrations(db);
     globalThis.__lifeOsDb = db;

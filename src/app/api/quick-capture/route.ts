@@ -9,7 +9,12 @@ import {
 
 export const runtime = "nodejs";
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const FALLBACK_GEMINI_MODELS = [
+  "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-3.8-flash",
+  "gemini-1.5-flash",
+];
 
 interface ParsedRequestPayload {
   inputType: "text" | "audio";
@@ -69,10 +74,48 @@ async function parseIncomingRequest(
   };
 }
 
+async function resolveCandidateModels(): Promise<string[]> {
+  const configured = process.env.GEMINI_MODEL?.trim();
+  const candidates = configured
+    ? [configured, ...FALLBACK_GEMINI_MODELS]
+    : [...FALLBACK_GEMINI_MODELS];
+
+  // When running behind Netlify AI Gateway, query its live Gemini models list
+  if (process.env.GOOGLE_GEMINI_BASE_URL) {
+    try {
+      const res = await fetch(
+        "https://api.netlify.com/api/v1/ai-gateway/providers/detailed",
+        { signal: AbortSignal.timeout(2500) }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as {
+          gemini?: { models?: string[] };
+          providers?: Record<string, { models?: string[] }>;
+        };
+        const gatewayModels =
+          json.gemini?.models ?? json.providers?.gemini?.models ?? [];
+        const flashModels = gatewayModels.filter((m) =>
+          m.toLowerCase().includes("flash")
+        );
+        for (const m of [...flashModels, ...gatewayModels]) {
+          if (!candidates.includes(m)) candidates.push(m);
+        }
+      }
+    } catch {
+      // Ignore discovery failures and rely on static fallback list
+    }
+  }
+
+  return Array.from(new Set(candidates));
+}
+
 export async function POST(request: NextRequest) {
   try {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
-    if (!apiKey || apiKey === "YOUR_GEMINI_API_KEY_HERE") {
+    if (
+      (!apiKey || apiKey === "YOUR_GEMINI_API_KEY_HERE") &&
+      !process.env.GOOGLE_GEMINI_BASE_URL
+    ) {
       return NextResponse.json(
         {
           error:
@@ -110,24 +153,46 @@ export async function POST(request: NextRequest) {
       parts.push({ text: payload.rawText });
     }
 
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
-      contents: [{ role: "user", parts }],
-      config: {
-        systemInstruction,
-        temperature: 0.1,
-        responseMimeType: "application/json",
-        responseSchema: GEMINI_CAPTURE_SCHEMA,
-      },
-    });
+    // Instantiating with {} allows @google/genai to honor both GEMINI_API_KEY and GOOGLE_GEMINI_BASE_URL
+    const ai = new GoogleGenAI({});
+    const modelsToTry = await resolveCandidateModels();
 
-    const rawJsonText = response.text?.trim();
+    let rawJsonText: string | undefined;
+    let lastError: unknown;
+
+    for (const model of modelsToTry) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: [{ role: "user", parts }],
+          config: {
+            systemInstruction,
+            temperature: 0.1,
+            responseMimeType: "application/json",
+            responseSchema: GEMINI_CAPTURE_SCHEMA,
+          },
+        });
+        rawJsonText = response.text?.trim();
+        if (rawJsonText) break;
+      } catch (err) {
+        lastError = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        const isModelUnsupported =
+          msg.includes("unknown_model") ||
+          msg.includes("unable to find suitable provider") ||
+          msg.includes("not found");
+        if (!isModelUnsupported) {
+          throw err;
+        }
+      }
+    }
+
     if (!rawJsonText) {
-      return NextResponse.json(
-        { error: "Gemini returned an empty response." },
-        { status: 502 }
-      );
+      const errMessage =
+        lastError instanceof Error
+          ? lastError.message
+          : "Gemini returned an empty response.";
+      return NextResponse.json({ error: errMessage }, { status: 502 });
     }
 
     let parsedJson: unknown;
