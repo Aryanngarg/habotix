@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="emeraldWaveA" x1="0%" y1="100%" x2="80%" y2="0%">
-      <stop offset="0%" stop-color="#022C22" stop-opacity="0.95" />
-      <stop offset="45%" stop-color="#065F46" stop-opacity="0.90" />
-      <stop offset="78%" stop-color="#10B981" stop-opacity="0.82" />
-      <stop offset="100%" stop-color="#34D399" stop-opacity="0.70" />
+    <linearGradient id="leafWaveA" x1="0%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#052E16" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#166534" stop-opacity="0.90" />
+      <stop offset="78%" stop-color="#16A34A" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.72" />
     </linearGradient>
-    <linearGradient id="emeraldWaveB" x1="20%" y1="100%" x2="90%" y2="10%">
-      <stop offset="0%" stop-color="#060D09" stop-opacity="0" />
-      <stop offset="35%" stop-color="#064E3B" stop-opacity="0.85" />
-      <stop offset="75%" stop-color="#059669" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.60" />
+    <linearGradient id="leafWaveB" x1="20%" y1="100%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#070D07" stop-opacity="0" />
+      <stop offset="35%" stop-color="#14532D" stop-opacity="0.85" />
+      <stop offset="75%" stop-color="#22C55E" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#86EFAC" stop-opacity="0.58" />
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="1200" fill="#060D09" />
+  <rect width="1200" height="1200" fill="#070D07" />
 
-  <!-- Crisp emerald green liquid-aura ribbons -->
-  <path d="M420 1200 C510 920, 620 790, 690 540 C740 360, 720 190, 830 40 C860 220, 920 340, 990 520 C1060 700, 1130 920, 1200 1200 Z" fill="url(#emeraldWaveA)" />
-  <path d="M560 1200 C610 960, 740 820, 810 590 C870 390, 860 220, 960 90 C1010 260, 1080 430, 1150 640 C1180 760, 1200 960, 1200 1200 Z" fill="url(#emeraldWaveB)" />
-  <path d="M320 1200 C430 990, 520 880, 580 710 C620 590, 610 470, 670 340 C710 490, 760 660, 810 860 C840 980, 860 1090, 890 1200 Z" fill="#065F46" opacity="0.58" />
-  <path d="M770 1200 C810 1030, 890 910, 950 740 C990 620, 1020 470, 1090 360 C1120 510, 1160 690, 1200 900 L1200 1200 Z" fill="#34D399" opacity="0.35" />
+  <!-- Pure fresh leaf green botanical ribbons -->
+  <path d="M420 1200 C510 920, 620 790, 690 540 C740 360, 720 190, 830 40 C860 220, 920 340, 990 520 C1060 700, 1130 920, 1200 1200 Z" fill="url(#leafWaveA)" />
+  <path d="M560 1200 C610 960, 740 820, 810 590 C870 390, 860 220, 960 90 C1010 260, 1080 430, 1150 640 C1180 760, 1200 960, 1200 1200 Z" fill="url(#leafWaveB)" />
+  <path d="M320 1200 C430 990, 520 880, 580 710 C620 590, 610 470, 670 340 C710 490, 760 660, 810 860 C840 980, 860 1090, 890 1200 Z" fill="#15803D" opacity="0.56" />
+  <path d="M770 1200 C810 1030, 890 910, 950 740 C990 620, 1020 470, 1090 360 C1120 510, 1160 690, 1200 900 L1200 1200 Z" fill="#4ADE80" opacity="0.34" />
 </svg>

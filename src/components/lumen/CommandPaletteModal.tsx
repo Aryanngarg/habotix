@@ -89,7 +89,7 @@ export function CommandPaletteModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl rounded-panel ember-glass liquid-enter overflow-hidden"
+        className="w-full max-w-2xl rounded-panel liquid-search-panel liquid-enter overflow-hidden"
       >
         <div className="flex items-center gap-3 px-5 py-3.5 border-b border-rim">
           <button
@@ -98,10 +98,8 @@ export function CommandPaletteModal() {
               openPalette(paletteMode === "ai" ? "search" : "ai", query)
             }
             aria-label="Toggle Ask AI mode"
-            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-              paletteMode === "ai"
-                ? "bg-accent text-accent-ink shadow-amber"
-                : "ember-glass text-text-md hover:text-text-hi"
+            className={`w-9 h-9 rounded-full liquid-icon flex items-center justify-center shrink-0 ${
+              paletteMode === "ai" ? "text-accent" : "text-text-md hover:text-text-hi"
             }`}
           >
             {paletteMode === "ai" ? (

@@ -123,7 +123,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 46% 45%, rgba(6, 13, 9, 0.52) 0%, rgba(6, 13, 9, 0.20) 55%, transparent 85%)",
+              "radial-gradient(circle at 46% 45%, rgba(7, 13, 7, 0.50) 0%, rgba(7, 13, 7, 0.18) 55%, transparent 85%)",
           }}
         />
 
@@ -153,7 +153,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                   className="flex items-center justify-center gap-1.5 shrink-0"
                 >
                   {collapsed ? (
-                    <span className="w-8 h-8 rounded-full bg-accent text-accent-ink font-serif text-[18px] flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-full liquid-icon text-accent font-serif text-[18px] flex items-center justify-center shrink-0">
                       H
                     </span>
                   ) : (
@@ -269,12 +269,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span
-                  className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center font-sans text-ui-12 font-semibold text-accent-ink"
-                  style={{
-                    background: "linear-gradient(135deg, #34D399 0%, #059669 100%)",
-                  }}
-                >
+                <span className="w-8 h-8 rounded-full shrink-0 liquid-icon flex items-center justify-center font-sans text-ui-12 font-semibold text-accent">
                   {profileInitials}
                 </span>
                 {!collapsed ? (
@@ -311,7 +306,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={handleQuickNew}
               aria-label="New note"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill bg-glass-hover border border-rim text-text-hi font-sans text-ui-13 font-medium hover:border-rim-active transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill liquid-icon text-text-hi font-sans text-ui-13 font-medium"
             >
               <Plus className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
               <span className="hidden sm:inline">New</span>
@@ -321,16 +316,16 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => openVoiceCapture("record")}
               aria-label="Voice capture"
-              className="w-12 h-12 rounded-full bg-accent text-accent-ink flex items-center justify-center shadow-amber hover:scale-105 transition-transform duration-fast ease-lumen"
+              className="w-12 h-12 rounded-full liquid-icon text-accent flex items-center justify-center"
             >
-              <Mic className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+              <Mic className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
             </button>
 
             <button
               type="button"
               onClick={() => openPalette("ai")}
               aria-label="Ask AI"
-              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill bg-glass-hover border border-rim text-text-hi font-sans text-ui-13 font-medium hover:border-rim-active transition-colors"
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-pill liquid-icon text-text-hi font-sans text-ui-13 font-medium"
             >
               <Bot className="w-4 h-4 text-accent" strokeWidth={1.6} aria-hidden="true" />
               <span className="hidden sm:inline">AI</span>

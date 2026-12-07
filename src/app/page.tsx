@@ -407,7 +407,7 @@ export default function PersonalManagerHomePage() {
         {/* Primary Text + Voice Command Bar */}
         <form
           onSubmit={handleSubmit}
-          className="rounded-panel ember-glass p-2.5 flex flex-col gap-2.5 focus-within:border-rim-active transition-colors"
+          className="rounded-panel liquid-search-panel p-2.5 flex flex-col gap-2.5"
         >
           <div className="flex items-center gap-2">
             {!isRecording ? (
@@ -419,7 +419,7 @@ export default function PersonalManagerHomePage() {
                 title="Record voice command"
                 className="w-11 h-11 rounded-full liquid-icon text-accent flex items-center justify-center shrink-0 disabled:opacity-50"
               >
-                <Mic className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+                <Mic className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
               </button>
             ) : (
               <button
@@ -427,7 +427,7 @@ export default function PersonalManagerHomePage() {
                 onClick={stopRecording}
                 aria-label="Stop recording"
                 title="Stop recording"
-                className="w-11 h-11 rounded-full bg-accent text-accent-ink ember-pulse flex items-center justify-center shrink-0"
+                className="w-11 h-11 rounded-full liquid-icon text-accent ember-pulse flex items-center justify-center shrink-0"
               >
                 <Square className="w-4 h-4 fill-current" aria-hidden="true" />
               </button>
@@ -451,7 +451,7 @@ export default function PersonalManagerHomePage() {
               type="submit"
               disabled={isSending || isRecording || (!command.trim() && !audioBlob)}
               aria-label="Send command"
-              className="h-11 px-5 rounded-pill bg-accent text-accent-ink font-sans text-ui-13 font-semibold shadow-amber inline-flex items-center gap-1.5 disabled:opacity-45 hover:opacity-95 transition-opacity shrink-0"
+              className="h-11 px-5 rounded-pill liquid-icon text-text-hi font-sans text-ui-13 font-semibold inline-flex items-center gap-1.5 disabled:opacity-45 shrink-0"
             >
               {isSending ? (
                 <>
