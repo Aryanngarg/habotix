@@ -8,12 +8,12 @@ import { FilterChip, TagChip } from "@/components/lumen/LumenPrimitives";
 import { GRAPH_EDGES, GRAPH_NODES, type GraphNode } from "@/lib/lumen-data";
 
 function getNodeColor(node: GraphNode): string {
-  if (node.hub) return "#EF4444";
+  if (node.hub) return "#FAFAFA";
   const tag = node.tags[0]?.toLowerCase() ?? "";
-  if (tag.includes("design")) return "#EF4444";
-  if (tag.includes("think")) return "#FB7185";
-  if (tag.includes("research")) return "#F87171";
-  return "#FCA5A5";
+  if (tag.includes("design")) return "#E4E4E7";
+  if (tag.includes("think")) return "#D4D4D8";
+  if (tag.includes("research")) return "#A1A1AA";
+  return "#71717A";
 }
 
 export default function GraphPage() {
@@ -105,7 +105,7 @@ export default function GraphPage() {
             max={12}
             value={maxWeek}
             onChange={(e) => setMaxWeek(Number(e.target.value))}
-            className="w-28 accent-[#EF4444] cursor-pointer"
+            className="w-28 accent-[#E4E4E7] cursor-pointer"
           />
         </label>
       </div>
@@ -153,8 +153,8 @@ export default function GraphPage() {
                   y2={t.y}
                   stroke={
                     highlighted
-                      ? "rgba(239, 68, 68, 0.55)"
-                      : "rgba(248, 113, 113, 0.16)"
+                      ? "rgba(228, 228, 231, 0.55)"
+                      : "rgba(161, 161, 170, 0.16)"
                   }
                   strokeWidth={highlighted ? 1.5 : 1}
                 />
@@ -179,7 +179,7 @@ export default function GraphPage() {
                       cx={node.x}
                       cy={node.y}
                       r={selected ? 24 : 19}
-                      fill="rgba(239, 68, 68, 0.16)"
+                      fill="rgba(228, 228, 231, 0.14)"
                     />
                   ) : null}
                   <circle

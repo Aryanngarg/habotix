@@ -336,14 +336,14 @@ export default function PersonalManagerHomePage() {
       <div className="w-full max-w-2xl flex flex-col gap-6 liquid-enter">
         {/* Clean Minimalist Header */}
         <div className="text-center flex flex-col items-center gap-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill ember-glass liquid-float font-sans text-ui-11 uppercase tracking-[0.08em] text-text-md">
-            <Sparkles className="w-3.5 h-3.5 text-accent" strokeWidth={1.6} />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill ember-glass liquid-float font-sans text-ui-11 uppercase tracking-[0.08em] text-text-hi">
+            <Sparkles className="w-3.5 h-3.5 text-[#93C5FD]" strokeWidth={1.6} />
             <span>Personal Manager AI</span>
           </div>
           <h1 className="font-serif text-display-44 sm:text-display-46 text-text-hi">
-            Tell me anything, <span className="italic text-accent">I&apos;ll organize it</span>
+            Tell me anything, <span className="italic text-[#9CA3AF]">I&apos;ll organize it</span>
           </h1>
-          <p className="font-sans text-ui-14 text-text-md max-w-md">
+          <p className="font-sans text-ui-14 text-text-md max-w-lg">
             Speak or type a command. I automatically route people, events, meals,
             habits, and learnings into your Second Brain.
           </p>
@@ -417,7 +417,7 @@ export default function PersonalManagerHomePage() {
                 disabled={isSending}
                 aria-label="Record voice command"
                 title="Record voice command"
-                className="w-11 h-11 rounded-full liquid-icon text-accent flex items-center justify-center shrink-0 disabled:opacity-50"
+                className="w-11 h-11 rounded-full liquid-icon text-text-md hover:text-text-hi flex items-center justify-center shrink-0 disabled:opacity-50"
               >
                 <Mic className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
               </button>
@@ -427,7 +427,7 @@ export default function PersonalManagerHomePage() {
                 onClick={stopRecording}
                 aria-label="Stop recording"
                 title="Stop recording"
-                className="w-11 h-11 rounded-full liquid-icon text-accent ember-pulse flex items-center justify-center shrink-0"
+                className="w-11 h-11 rounded-full liquid-icon text-text-hi ember-pulse flex items-center justify-center shrink-0"
               >
                 <Square className="w-4 h-4 fill-current" aria-hidden="true" />
               </button>
@@ -451,7 +451,7 @@ export default function PersonalManagerHomePage() {
               type="submit"
               disabled={isSending || isRecording || (!command.trim() && !audioBlob)}
               aria-label="Send command"
-              className="h-11 px-5 rounded-pill bg-accent text-accent-ink shadow-amber hover:bg-accent-alt hover:-translate-y-0.5 transition-all duration-fast font-sans text-ui-13 font-semibold inline-flex items-center gap-1.5 disabled:opacity-45 disabled:hover:translate-y-0 shrink-0"
+              className="h-11 px-5 rounded-pill liquid-icon bg-white/10 text-text-hi font-sans text-ui-13 font-semibold inline-flex items-center gap-1.5 disabled:opacity-45 shrink-0"
             >
               {isSending ? (
                 <>

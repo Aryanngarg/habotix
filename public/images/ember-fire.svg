@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="smokedRibbonA" x1="0%" y1="100%" x2="85%" y2="0%">
-      <stop offset="0%" stop-color="#141112" stop-opacity="0.92" />
-      <stop offset="50%" stop-color="#272224" stop-opacity="0.88" />
-      <stop offset="85%" stop-color="#524649" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#7F1D1D" stop-opacity="0.65" />
+      <stop offset="0%" stop-color="#0E0E11" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#222328" stop-opacity="0.88" />
+      <stop offset="85%" stop-color="#484952" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#6B6D78" stop-opacity="0.60" />
     </linearGradient>
-    <linearGradient id="crimsonRibbon" x1="15%" y1="100%" x2="85%" y2="5%">
-      <stop offset="0%" stop-color="#0A0607" stop-opacity="0" />
-      <stop offset="40%" stop-color="#450A0A" stop-opacity="0.82" />
-      <stop offset="78%" stop-color="#991B1B" stop-opacity="0.86" />
-      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.62" />
+    <linearGradient id="smokedRibbonB" x1="15%" y1="100%" x2="85%" y2="5%">
+      <stop offset="0%" stop-color="#08080A" stop-opacity="0" />
+      <stop offset="40%" stop-color="#1C1D22" stop-opacity="0.82" />
+      <stop offset="78%" stop-color="#3B3C44" stop-opacity="0.86" />
+      <stop offset="100%" stop-color="#71717A" stop-opacity="0.58" />
     </linearGradient>
     <linearGradient id="smokedHighlight" x1="20%" y1="100%" x2="80%" y2="10%">
-      <stop offset="0%" stop-color="#0A0607" stop-opacity="0" />
-      <stop offset="55%" stop-color="#3B3335" stop-opacity="0.65" />
-      <stop offset="100%" stop-color="#9CA3AF" stop-opacity="0.38" />
+      <stop offset="0%" stop-color="#08080A" stop-opacity="0" />
+      <stop offset="55%" stop-color="#2E2F36" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="#A1A1AA" stop-opacity="0.42" />
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="1200" fill="#0A0607" />
+  <rect width="1200" height="1200" fill="#08080A" />
 
-  <!-- Sweeping smoked charcoal & crimson ribbons matching the reference -->
-  <path d="M440 1200 C510 920, 620 790, 690 540 C740 360, 730 180, 840 30 C875 215, 935 345, 1005 530 C1070 705, 1135 925, 1200 1200 Z" fill="url(#crimsonRibbon)" />
+  <!-- Sweeping monochrome smoked charcoal & silver ribbons -->
+  <path d="M440 1200 C510 920, 620 790, 690 540 C740 360, 730 180, 840 30 C875 215, 935 345, 1005 530 C1070 705, 1135 925, 1200 1200 Z" fill="url(#smokedRibbonB)" />
   <path d="M560 1200 C615 950, 740 810, 815 585 C875 390, 870 215, 970 85 C1020 260, 1085 430, 1155 645 C1185 765, 1200 960, 1200 1200 Z" fill="url(#smokedRibbonA)" />
   <path d="M720 1200 C760 990, 850 860, 920 660 C980 490, 1000 315, 1085 185 C1120 355, 1165 545, 1200 785 L1200 1200 Z" fill="url(#smokedHighlight)" />
-  <path d="M310 1200 C425 990, 515 880, 575 710 C615 590, 605 470, 665 340 C705 490, 755 660, 805 860 C835 980, 855 1090, 885 1200 Z" fill="#450A0A" opacity="0.52" />
+  <path d="M310 1200 C425 990, 515 880, 575 710 C615 590, 605 470, 665 340 C705 490, 755 660, 805 860 C835 980, 855 1090, 885 1200 Z" fill="#18181C" opacity="0.62" />
 </svg>

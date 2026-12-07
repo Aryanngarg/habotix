@@ -40,7 +40,7 @@ const SLASH_COMMANDS: {
   { type: "todo", label: "Todo", hint: "Actionable checklist item", icon: ListTodo, defaultContent: "New action item" },
   { type: "table", label: "Table", hint: "Minimal hairline table", icon: Table2, defaultContent: "Metric | Target | Status" },
   { type: "callout", label: "Callout", hint: "Warm Gold callout", icon: AlertCircle, defaultContent: "Key principle to remember..." },
-  { type: "code", label: "Code", hint: "Monospace snippet", icon: Code2, defaultContent: "const habotix = { accent: '#EF4444' };" },
+  { type: "code", label: "Code", hint: "Monospace snippet", icon: Code2, defaultContent: "const habotix = { accent: '#E4E4E7' };" },
   { type: "embed", label: "Embed", hint: "External reference card", icon: Globe, defaultContent: "https://habotix.local/research/spatial-recall" },
   { type: "image", label: "Image", hint: "Red grain cover block", icon: ImageIcon, defaultContent: "Ember cover artwork" },
   { type: "link", label: "Link note", hint: "Insert [[wiki-link]]", icon: Link2, defaultContent: "See [[Reading Notes]] for related context." },
@@ -466,7 +466,7 @@ export default function NotesPage() {
             className="rounded-panel border border-accent-30 p-5 flex flex-col gap-3"
             style={{
               background:
-                "linear-gradient(145deg, rgba(239, 68, 68, 0.16) 0%, rgba(16, 10, 12, 0.82) 100%)",
+                "linear-gradient(145deg, rgba(228, 228, 231, 0.12) 0%, rgba(12, 12, 15, 0.86) 100%)",
             }}
           >
             <div className="flex items-center gap-2">

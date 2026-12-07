@@ -123,7 +123,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 46% 45%, rgba(10, 6, 7, 0.50) 0%, rgba(10, 6, 7, 0.18) 55%, transparent 85%)",
+              "radial-gradient(circle at 46% 45%, rgba(8, 8, 10, 0.50) 0%, rgba(8, 8, 10, 0.18) 55%, transparent 85%)",
           }}
         />
 
@@ -153,12 +153,12 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                   className="flex items-center justify-center gap-1.5 shrink-0"
                 >
                   {collapsed ? (
-                    <span className="w-8 h-8 rounded-full liquid-icon text-accent font-serif text-[18px] flex items-center justify-center shrink-0">
+                    <span className="w-8 h-8 rounded-full liquid-icon text-text-hi font-serif text-[18px] flex items-center justify-center shrink-0">
                       H
                     </span>
                   ) : (
                     <span className="font-serif text-[26px] leading-none text-text-hi tracking-tight">
-                      Habotix<span className="text-accent">.</span>
+                      Habotix<span className="text-text-md">.</span>
                     </span>
                   )}
                 </Link>
@@ -200,7 +200,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                     >
                       <Icon
                         className={`w-[17px] h-[17px] shrink-0 ${
-                          active ? "text-accent" : "text-text-md"
+                          active ? "text-text-hi" : "text-text-md"
                         }`}
                         strokeWidth={1.6}
                         aria-hidden="true"
@@ -241,7 +241,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          active ? "text-accent" : ""
+                          active ? "text-text-hi" : ""
                         }`}
                         strokeWidth={1.6}
                         aria-hidden="true"
@@ -269,7 +269,7 @@ export function LumenShell({ children }: { children: React.ReactNode }) {
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-8 h-8 rounded-full shrink-0 liquid-icon flex items-center justify-center font-sans text-ui-12 font-semibold text-accent">
+                <span className="w-8 h-8 rounded-full shrink-0 liquid-icon flex items-center justify-center font-sans text-ui-12 font-semibold text-text-hi">
                   {profileInitials}
                 </span>
                 {!collapsed ? (
